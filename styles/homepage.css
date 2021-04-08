@@ -9,9 +9,6 @@
 /* Header */
 
 /* Road to knowledge */
-<<<<<<< HEAD
- 
-=======
 
 .road-to-knowledge-container {
   width: 85%;
@@ -21,7 +18,6 @@
   align-items: center;
 }
 
->>>>>>> origin/master
 .knowledge-title {
   text-align: center;
   font-size: 2em;
@@ -31,13 +27,7 @@
 
 .road-to-knowledge-background {
   height: 535px;
-<<<<<<< HEAD
-  display: flex;
-  justify-content: space-between;
-  background-color: #f3f3f3;  
-=======
   background-color: #f3f3f3;
->>>>>>> origin/master
 }
 
 .knowledge-item {
@@ -81,12 +71,37 @@
 }
 
 .event-item {
+  display: flex;
+  flex-direction: column;
   width: 40%;
   height: 80%;
   background: #c25c5c;
   border-radius: 20px;
 }
 
+.event-title {
+display: flex;
+justify-content: center;
+}
+
+.event-past-img {
+  background-image: url('../assets/past_event_cover.jpg');
+  background-size: cover;
+  height: 80%;
+  justify-self: flex-end;
+}
+
+.event-up-img {
+  background-image: url('../assets/up_event_cover.jpg');
+  background-size: cover;
+  height: 80%;
+  justify-self: flex-end;
+}
+
+
+
+
+/* Footer */
 footer {
   display: flex;
   justify-content: center;
@@ -95,4 +110,3 @@ footer {
   width: 100%;
   height: 8vh;
 }
-/* Footer */
