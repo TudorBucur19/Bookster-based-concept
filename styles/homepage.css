@@ -9,7 +9,7 @@
 /* Header */
 
 /* Road to knowledge */
-
+ 
 .knowledge-title {
   text-align: center;
   font-size: 2em;
@@ -21,7 +21,7 @@
   height: 535px;
   display: flex;
   justify-content: space-between;
-  background-color: #f3f3f3;
+  background-color: #f3f3f3;  
 }
 
 .knowledge-item {
