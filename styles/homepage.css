@@ -1,6 +1,45 @@
+/* remove default browser styling */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 /* Header */
 
 /* Road to knowledge */
+
+.knowledge-title {
+  text-align: center;
+  font-size: 2em;
+  text-transform: uppercase;
+  margin-bottom: 35px;
+}
+
+.road-to-knowledge {
+  height: 535px;
+  display: flex;
+  justify-content: space-between;
+  background-color: #f3f3f3;
+}
+
+.knowledge-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.knowledge-item img {
+  height: 50%;
+  width: 45%;
+}
+
+.knowledge-text {
+  width: 50%;
+  margin-top: 35px;
+}
 
 /* Carousel */
 
