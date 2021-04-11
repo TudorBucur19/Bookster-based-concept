@@ -55,6 +55,7 @@ h1 {
   font-size: 3em;
   font-weight: normal;
   margin-left: 50px;
+  font-family: "Montserrat";
 }
 
 .team-bookster {
@@ -71,6 +72,7 @@ h1 {
   font-size: 3em;
   font-weight: normal;
   margin-left: 50px;
+  font-family: "Montserrat";
 }
 
 .members-bookster {
@@ -142,13 +144,72 @@ h1 {
 }
 
 .testimonials-bookster {
-  margin-top: 125px;
-  height: 450px;
-  border: 1px solid red;
+  margin-top: 250px;
+  height: 550px;
+  margin-bottom: 100px;
 }
 
 .testimonials-bookster h2 {
   font-size: 3em;
   font-weight: normal;
   margin-left: 50px;
+  font-family: "Montserrat";
+}
+
+.testimonials-list {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  justify-content: center;
+  width: 60%;
+  margin: 0 auto;
+  margin-top: 50px;
+}
+
+.testimonial-entry {
+  height: 300px;
+  width: 300px;
+  box-shadow: 0 10px 30px 1px rgb(0 0 0 / 20%);
+  border-radius: 5px;
+  border-top: 7px solid #958ada;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-left: 15px;
+  margin-right: 15px;
+}
+
+.testimonial-image {
+  height: 20%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.testimonial-data-container {
+  height: 80%;
+}
+
+.testimonial-image img {
+  border-radius: 50%;
+  height: 70px;
+  width: 70px;
+  position: absolute;
+  margin-bottom: 75px;
+}
+
+.testimonial-name {
+  text-align: center;
+  height: 10%;
+  font-weight: bold;
+  font-family: "Ubuntu";
+}
+
+.testimonial-text {
+  overflow-y: scroll;
+  height: 90%;
+  line-height: 1.4;
+  font-family: "Ubuntu";
 }
