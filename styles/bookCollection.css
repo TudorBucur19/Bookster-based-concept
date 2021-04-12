@@ -48,10 +48,11 @@
     font-size: 1em;
     padding: 2%;
     margin-top: 5%;
-    color: #0f0f0f;
+    color: #E5E5E5;
+    background-color:#303030 ;
     cursor: pointer;
 }
 
 .borrow-btn:hover {
-    background: #958ADA;
+    background: #303030c0;
 }
