@@ -131,3 +131,83 @@ h1 {
 #submit-btn:hover {
   background-color: #f38d89;
 }
+
+.bookster-ad {
+  height: 350px;
+  background: #fc6d68;
+  position: relative;
+  margin-bottom: 150px;
+  display: flex;
+  align-items: center;
+}
+
+.bookster-ad-btns {
+  display: flex;
+  width: 30%;
+  justify-content: space-between;
+}
+
+#get-book-btn {
+  height: 70px;
+  width: 180px;
+  background-color: #8579d3;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-weight: bold;
+  font-family: "Ubuntu";
+  font-size: 0.5em;
+}
+
+#get-book-btn:hover {
+  background-color: #6b5fb9;
+}
+
+#meet-us-btn {
+  height: 70px;
+  width: 180px;
+  background-color: #fc6d68;
+  border: 3px solid white;
+  border-radius: 7px;
+  color: white;
+  font-weight: bold;
+  font-family: "Ubuntu";
+  font-size: 0.5em;
+}
+
+#meet-us-btn:hover {
+  background-color: white;
+  color: #fc6d68;
+}
+
+.bookster-ad-text {
+  height: 70%;
+  width: 70%;
+  margin: 0 auto;
+  display: flex;
+  color: white;
+  font-size: 2em;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+#pattern-1 {
+  height: 200px;
+  width: 200px;
+  position: absolute;
+  margin-top: 220px;
+  margin-left: 250px;
+  opacity: 0.7;
+}
+
+#pattern-2 {
+  height: 200px;
+  width: 200px;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin-right: 200px;
+  margin-bottom: 210px;
+  opacity: 0.7;
+}
