@@ -1,0 +1,213 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.header {
+  margin-bottom: 25px;
+}
+
+input {
+  border: 2px solid #f3f3f3;
+  height: 45px;
+  box-shadow: inset 0 0 2px #616161;
+  border-radius: 7px;
+}
+
+input:focus {
+  outline: none;
+  box-shadow: 0px 0px 2px #958ada;
+}
+
+textarea {
+  border: 2px solid #f3f3f3;
+  height: 100px;
+  box-shadow: inset 0 0 2px #616161;
+  border-radius: 7px;
+  resize: none;
+}
+
+textarea:focus {
+  outline: none;
+  box-shadow: 0px 0px 2px #958ada;
+}
+
+.got-a-question {
+  height: 200px;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.got-a-question h2 {
+  font-size: 1.1em;
+  text-transform: uppercase;
+  font-weight: normal;
+  font-family: "Ubuntu";
+  color: #fc6d68;
+}
+
+.got-a-question p {
+  font-family: "Ubuntu";
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.3em;
+  font-family: "Ubuntu";
+}
+
+.contact-form-container {
+  width: 350px;
+  height: 500px;
+  margin: 0 auto;
+  font-family: "Ubuntu";
+  font-weight: bold;
+  font-size: 1.3em;
+  margin-top: 100px;
+  box-shadow: 0 5px 15px 1px rgb(0 0 0 / 15%);
+  margin-bottom: 150px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  height: 100%;
+}
+
+.first-last-name-row {
+  display: flex;
+  width: 70%;
+  justify-content: center;
+  align-items: center;
+}
+
+.first-name-column {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  margin-right: 10px;
+}
+
+.last-name-column {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+}
+
+.email-column {
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+}
+
+.message-column {
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+}
+
+.message-column input {
+  height: 70px;
+}
+
+#submit-btn {
+  width: 80%;
+  height: 50px;
+  background-color: #fc6d68;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-weight: bold;
+  font-family: "Ubuntu";
+}
+
+#submit-btn:hover {
+  background-color: #f38d89;
+}
+
+.bookster-ad {
+  height: 350px;
+  background: #fc6d68;
+  position: relative;
+  margin-bottom: 150px;
+  display: flex;
+  align-items: center;
+}
+
+.bookster-ad-btns {
+  display: flex;
+  width: 30%;
+  justify-content: space-between;
+}
+
+#get-book-btn {
+  height: 70px;
+  width: 180px;
+  background-color: #8579d3;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-weight: bold;
+  font-family: "Ubuntu";
+  font-size: 0.5em;
+}
+
+#get-book-btn:hover {
+  background-color: #6b5fb9;
+}
+
+#meet-us-btn {
+  height: 70px;
+  width: 180px;
+  background-color: #fc6d68;
+  border: 3px solid white;
+  border-radius: 7px;
+  color: white;
+  font-weight: bold;
+  font-family: "Ubuntu";
+  font-size: 0.5em;
+}
+
+#meet-us-btn:hover {
+  background-color: white;
+  color: #fc6d68;
+}
+
+.bookster-ad-text {
+  height: 70%;
+  width: 70%;
+  margin: 0 auto;
+  display: flex;
+  color: white;
+  font-size: 2em;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+#pattern-1 {
+  height: 200px;
+  width: 200px;
+  position: absolute;
+  margin-top: 220px;
+  margin-left: 250px;
+  opacity: 0.7;
+}
+
+#pattern-2 {
+  height: 200px;
+  width: 200px;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin-right: 200px;
+  margin-bottom: 210px;
+  opacity: 0.7;
+}
