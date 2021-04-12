@@ -1,5 +1,6 @@
 .modal-content .book-img a {
   border: 1px solid #949393;
+  background: #303030;
   border-radius: 4px;
   font-size: 1em;
   padding: 2%;
@@ -9,7 +10,7 @@
 }
 
 .modal-content .book-img a:hover {
-  background: #958ADA;
+  background: #303030c0;
 }
 
 .modal-window {
@@ -79,4 +80,4 @@
       -ms-flex-pack: end;
           justify-content: flex-end;
 }
-/*# sourceMappingURL=bookDetails.css.map */
+/*# sourceMappingURL=bookDetails23.css.map */

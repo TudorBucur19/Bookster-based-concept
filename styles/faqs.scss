@@ -9,6 +9,7 @@ main {
 .main-container {
     display: flex;
     flex-direction: column;
+    align-items: center;
     height: 100%;
     width: 85%;
     
@@ -18,7 +19,7 @@ main {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 50%;
+    width: 70%;
     background: rgba(200, 200, 201, 0.6);
     font-family: "Montserrat";
     font-size: 1.6em;
@@ -37,14 +38,27 @@ main {
         }
 
         p {
-            padding: 0 1.5%;
+            margin: 0 1.5%;
         }
     
         .fa-color {
             color: rgb(12, 233, 41);
         }
     }
-    
 
-    
+    .answer-comp {
+        display: flex;
+        justify-content: space-between;
+        margin: 1% 0;
+        
+
+        h5 {
+            white-space: nowrap;
+        }
+
+        p {
+            margin: 0 1.5%;
+            color: brown;
+        }
+    }
 }
