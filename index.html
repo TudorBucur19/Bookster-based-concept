@@ -20,8 +20,9 @@
     <link rel="stylesheet" href="styles/header.css" />
     <link rel="stylesheet" href="styles/homepage.css" />
     <link rel="stylesheet" href="styles/navBar.css" />
-
+    <link rel="stylesheet" href="styles/modal.css" />
     <link rel="stylesheet" href="styles/footer.css" />
+    <link rel="stylesheet" href="styles/logInRegisterModal.css">
     <!-- stylepages -->
     <link rel="preconnect" href="https://fonts.gstatic.com/%22%3E" />
     <link
@@ -49,7 +50,7 @@
             <li><a>Books</a></li>
             <li><a href="aboutUs.html">About</a></li>
             <li><a>FAQs</a></li>
-            <li><a>Login</a></li>
+            <li><a class = "login-button">Login</a></li>
           </ul>
         </nav>
       </div>
@@ -148,5 +149,32 @@
         </div>
       </footer>
       <!-- Footer -->
+
+      <div class = "modal-container" id="modal_container">
+        <div class = "modal">
+          <!-- Modal header -->
+          <div class = "modal-header">
+            <h2>Log in</h2>
+            <button class = "close-modal">&#10006</button>
+          </div>
+          <!-- Modal header -->
+           <!-- Modal content -->
+           <div class = "modal-content-login">
+            <input type="text" placeholder="E-mail">
+            <input type="password" placeholder="Password">
+            <p>Forgot your password?</p>
+            <button>Login</button>
+            <p>New user? Create an account</p>
+          </div>
+          <!-- Modal Content -->
+            
+
+        </div>
+
+      </div> 
+
+      
+      
   </body>
+  <script src="script/modalLogin.js"></script>
 </html>
