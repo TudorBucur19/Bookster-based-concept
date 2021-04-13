@@ -1,6 +1,38 @@
 let openLoginModal = document.querySelector(".login-button");
 
+const createLoginModal = function(){
+    let modal_content = document.createElement('div');
+    modal_content.className = "modal-content-login";
+
+    let emailInput = document.createElement('input');
+    emailInput.type = 'text';
+    emailInput.placeholder = 'E-mail';
+
+    let passwordInput = document.createElement('input');
+    passwordInput.type = 'password';
+    passwordInput.placeholder = 'Password';
+
+    let questionPasswordForgottenParagraph = document.createElement('p');
+    questionPasswordForgottenParagraph.innerHTML = 'Forgot your password?';
+
+    let loginButton = document.createElement('button');
+    loginButton.innerHTML = 'Login';
+
+    let questionNewUserParagraph = document.createElement('p');
+    questionNewUserParagraph.innerHTML = 'New user? Create an account';
+
+    modal_content.appendChild(emailInput);
+    modal_content.appendChild(passwordInput);
+    modal_content.appendChild(questionPasswordForgottenParagraph);
+    modal_content.appendChild(loginButton);
+    modal_content.appendChild(questionNewUserParagraph);
+
+    return modal_content;
+
+
+} 
 openLoginModal.addEventListener('click', function(){
-    modal_container.style.display = "flex";
+    createModal(createLoginModal(),"LogIn");
+    
     
  });
