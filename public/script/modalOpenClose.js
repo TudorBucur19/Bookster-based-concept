@@ -1,44 +1,58 @@
-// let modal_container = document.querySelector(".modal-container");
-// let closeModal = document.querySelector('.close-modal');
-function createModal(contentOfModal, title){
-        let modal_container = document.createElement("div");
-        modal_container.className = "modal-container";
 
-        let modal = document.createElement("div");
-        modal.className = "modal";
+    let modal_container = document.createElement("div");
+    modal_container.className = "modal-container";
 
-        let modal_header = document.createElement("div");
-        modal_header.className = "modal-header";
+    let modal = document.createElement("div");
+    modal.className = "modal";
 
-        let modal_title = document.createElement('h2');
-        modal_title.innerHTML = title;
-        let modal_close_button = document.createElement("button");
-        modal_close_button.className = "close-modal";
-        modal_close_button.innerHTML = "&#10006";
+    let modal_header = document.createElement("div");
+    modal_header.className = "modal-header";
 
-        modal_header.appendChild(modal_title);
-        modal_header.appendChild(modal_close_button);
+    let modal_title = document.createElement('h2');
+    
+    let modal_close_button = document.createElement("button");
+    modal_close_button.className = "close-modal";
+    modal_close_button.innerHTML = "&#10006";
 
-        modal.appendChild(modal_header);
-        modal.appendChild(contentOfModal);
+    modal_header.appendChild(modal_title);
+    modal_header.appendChild(modal_close_button);
 
-        modal_container.appendChild(modal);
-        document.getElementsByTagName("BODY")[0].appendChild(modal_container);
-        
+    modal.appendChild(modal_header);
+    
 
-        let openModal=()=> {modal_container.style.display = "flex"};openModal();
-            
-        modal_close_button.addEventListener('click', function(){
-        
-            modal_container.style.display = "none";
-        })
+    modal_container.appendChild(modal);
+    document.getElementsByTagName("BODY")[0].appendChild(modal_container);
+    
 
-        window.onclick = function(e){
-            if(e.target == modal_container)
-            {
-                modal_container.style.display = "none";
-            }
     
         
+    modal_close_button.addEventListener('click', function(){
+    
+        modal_container.style.display = "none";
+    })
+
+    window.onclick = function(e){
+        if(e.target == modal_container)
+        {
+            modal_container.style.display = "none";
+        }
+
+    
+}
+function createModal(contentOfModal, title){
+    modal_title.innerHTML = title;
+    if(modal.children[1])
+    {
+        modal.children[1].replaceWith(contentOfModal);
+        
+        let openModal=()=> {modal_container.style.display = "flex"};openModal();
     }
+    else
+    {
+        modal.appendChild(contentOfModal);
+        let openModal=()=> {modal_container.style.display = "flex"};openModal();
+    }
+    
+    
+        
 }
