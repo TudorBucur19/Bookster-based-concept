@@ -20,8 +20,9 @@
     <link rel="stylesheet" href="styles/header.css" />
     <link rel="stylesheet" href="styles/homepage.css" />
     <link rel="stylesheet" href="styles/navBar.css" />
-
+    <link rel="stylesheet" href="styles/modal.css" />
     <link rel="stylesheet" href="styles/footer.css" />
+    <link rel="stylesheet" href="styles/logInRegisterModal.css">
     <!-- stylepages -->
     <link rel="preconnect" href="https://fonts.gstatic.com/%22%3E" />
     <link
@@ -34,32 +35,6 @@
       integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w=="
       crossorigin="anonymous"
     />
-
-    <!-- The core Firebase JS SDK is always required and must be listed first -->
-    <script src="https://www.gstatic.com/firebasejs/8.4.1/firebase-app.js"></script>
-
-    <!-- TODO: Add SDKs for Firebase products that you want to use
-     https://firebase.google.com/docs/web/setup#available-libraries -->
-    <script src="https://www.gstatic.com/firebasejs/8.4.1/firebase-analytics.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.4.0/firebase-firestore.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.4.0/firebase-auth.js"></script>
-
-    <script>
-      // Your web app's Firebase configuration
-      // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-      var firebaseConfig = {
-        apiKey: "AIzaSyBoBchvBfcZJ4pB6Cnyf_RePaxg3vRZzHk",
-        authDomain: "bookster-endava.firebaseapp.com",
-        projectId: "bookster-endava",
-        storageBucket: "bookster-endava.appspot.com",
-        messagingSenderId: "116810068550",
-        appId: "1:116810068550:web:212c8cc3a158fc24005047",
-        measurementId: "G-NFXMTQG1RD",
-      };
-      // Initialize Firebase
-      firebase.initializeApp(firebaseConfig);
-      firebase.analytics();
-    </script>
   </head>
   <body>
     <!-- Header -->
@@ -74,8 +49,8 @@
           <ul>
             <li><a href="bookCollection.html">Books</a></li>
             <li><a href="aboutUs.html">About</a></li>
-            <li><a>FAQs</a></li>
-            <li><a>Login</a></li>
+            <li><a href="faqs.html">FAQs</a></li>
+            <li><a class = "login-button">Login</a></li>
           </ul>
         </nav>
       </div>
@@ -163,17 +138,44 @@
       <!-- Events -->
     </main>
 
-    <!-- Footer -->
-    <footer>
-      <p>Copyright@baNaNa</p>
+      <!-- Footer -->
+      <footer>
+        <p>Copyright@baNaNa</p>
 
-      <div class="social-media-links">
-        <a href="#!"><i class="fab fa-facebook-square fa-2x fa-cog"></i></a>
-        <a href="#!"><i class="fab fa-instagram fa-2x fa-cog"></i></a>
-        <a href="#!"><i class="fab fa-linkedin fa-2x fa-cog"></i></a>
-      </div>
-    </footer>
-    <!-- Footer -->
-    <script src="./js/firebasecfg.js"></script>
+        <div class="social-media-links">
+          <a href="#!"><i class="fab fa-facebook-square fa-2x fa-cog"></i></a>
+          <a href="#!"><i class="fab fa-instagram fa-2x fa-cog"></i></a>
+          <a href="#!"><i class="fab fa-linkedin fa-2x fa-cog"></i></a>
+        </div>
+      </footer>
+      <!-- Footer -->
+
+      <div class = "modal-container">
+        <div class = "modal">
+          <!-- Modal header -->
+          <div class = "modal-header">
+            <h2>Log in</h2>
+            <button class = "close-modal">&#10006</button>
+          </div>
+          <!-- Modal header -->
+           <!-- Modal content -->
+           <div class = "modal-content-login">
+            <input type="text" placeholder="E-mail">
+            <input type="password" placeholder="Password">
+            <p>Forgot your password?</p>
+            <button>Login</button>
+            <p>New user? Create an account</p>
+          </div>
+          <!-- Modal Content -->
+            
+
+        </div>
+
+      </div> 
+
+      
+      
   </body>
+  <script src="script/modalLogin.js"></script>
+  <script src="script/modalOpenClose.js"></script>
 </html>

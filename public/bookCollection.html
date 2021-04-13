@@ -20,6 +20,8 @@
         <link rel="stylesheet" href="styles/navBar.css">
         <link rel="stylesheet" href="styles/footer.css">
         <link rel="stylesheet" href="styles/bookCollection.css">
+        <link rel="stylesheet" href="styles/modal.css" />
+        <link rel="stylesheet" href="styles/bookDetails.css">
         <!-- stylepages -->
         <link rel="preconnect" href="https://fonts.gstatic.com/%22%3E">
         <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
@@ -34,16 +36,11 @@
             <a href="index.html">Bookster</a>
           </div>
           <nav class = "nav-bar">
-            <ul>
-            
-                <li><a>Books</a></li>
-              
-                <li><a>About</a></li>
-              
-                <li><a>FAQs</a></li>
-              
-                <li><a>Login</a></li>
-
+            <ul>            
+              <li><a href="bookCollection.html">Books</a></li>
+              <li><a href="aboutUs.html">About</a></li>
+              <li><a href="faqs.html">FAQs</a></li>
+              <li><a class = "login-button">Login</a></li>
             </ul>
             
           </nav>
@@ -59,7 +56,7 @@
           <div class="item-desc">
             Lorem ipsum dolor, sit amet consectetur adipisicing elit.
           </div>
-          <a class="borrow-btn" href="#!">Details</a>
+          <a class="borrow-btn" href="./bookDetails.html">Details</a>
         </div>
 
         <div class="collection-item">
@@ -127,5 +124,39 @@
         <a href="#!"><i class="fab fa-linkedin fa-2x fa-cog"></i></a>
       </div>
     </footer>
+
+    <!-- modal window with book details -->
+    <div class = "modal-container">
+      <div class = "modal">
+        <!-- Modal header -->
+        <div class = "modal-header">
+          <h2>Book Details</h2>
+          <button class = "close-modal">&#10006</button>
+        </div>
+        <!-- Modal header -->
+         <!-- Modal content -->
+         <div class="modal-content">
+          <section class="book-img">
+              <img src="../assets/bookcover.jpg" alt="book cover">
+              <a href="#!">Get Now!</a>
+          </section>
+  
+          <section class="book-details">
+              <h3>Title: Book Title</h3>
+              <h4>by: Book Author</h4>
+              <h5>Category: Bussiness</h5>
+              <h5>Details:</h5>
+              <p>Lorem ipsum dolor sit amet consectetur 
+                  adipisicing elit. Reiciendis doloremque saepe non 
+                  mollitia eos numquam est eum debitis quo provident?
+              </p>
+              <div>Available: <span>Yes</span></div>
+          </section>
+      </div>        
+        <!-- Modal Content -->
+      </div>
+    </div> 
 </body>
+<script src="script/modalBookDetails.js"></script>
+<script src="script/modalOpenClose.js"></script>
 </html>
