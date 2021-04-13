@@ -1,0 +1,42 @@
+.modal-content-login{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    
+}
+.modal-content-login input{
+    width: 90%;
+    
+    padding: 20px 20px;
+    border-radius: 13px;
+    border:none;
+    -webkit-box-shadow: 6px 6px 13px -9px rgba(0,0,0,0.35);
+    -moz-box-shadow: 6px 6px 13px -9px rgba(0,0,0,0.35);
+    box-shadow: 6px 6px 13px -9px rgba(0,0,0,0.35);
+    outline: none;
+    font-size: 100%;
+    font-weight: bold;
+    
+}
+.modal-content-login p{
+    font-size: smaller;
+    cursor: pointer;
+}
+.modal-content-login button{
+    background-color: #303030;
+    border-radius: 13px;
+    border:none;
+    font-size: 1vw;
+    padding:20px 2vw;
+    width: 90%;
+    color: #E5E5E5;
+    cursor: pointer;
+    outline: none;
+}
+.modal-content-login button:hover{
+    background-color: #303030da;
+}
+.modal-content-login *{
+    margin-bottom: 2vh;
+}

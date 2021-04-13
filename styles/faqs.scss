@@ -1,0 +1,64 @@
+@import '../styles/variables/variables.css';
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    width: 85%;
+    
+}
+
+.question-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 70%;
+    background: rgba(200, 200, 201, 0.6);
+    font-family: "Montserrat";
+    font-size: 1.6em;
+    padding: 1.5%;
+    margin-bottom: 4%;
+    border-radius: 8px;
+    box-shadow: 10px 10px 6px -6px #777;
+
+    .question-comp {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1%;
+
+        h5 {
+            white-space: nowrap;
+        }
+
+        p {
+            margin: 0 1.5%;
+        }
+    
+        .fa-color {
+            color: rgb(12, 233, 41);
+        }
+    }
+
+    .answer-comp {
+        display: flex;
+        justify-content: space-between;
+        margin: 1% 0;
+        
+
+        h5 {
+            white-space: nowrap;
+        }
+
+        p {
+            margin: 0 1.5%;
+            color: brown;
+        }
+    }
+}
