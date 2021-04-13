@@ -8,7 +8,7 @@ const renderBook = function(data) {
           <img class="item-img" src="${data.thumbnailUrl ? data.thumbnailUrl : "./assets/missingcover.jpg"}" alt="book cover">
           <h6 class="item-title">${data.title}</h6>
           <div class="item-desc">
-            ${data.shortDescription ? data.shortDescription.slice(0, 90) + '...' : 'Description unavailable'}
+            ${data.longDescription ? data.longDescription.slice(0, 100) + '...' : 'Description unavailable'}
           </div>
           <a class="borrow-btn" href="./bookDetails.html">Details</a>
         </div>
