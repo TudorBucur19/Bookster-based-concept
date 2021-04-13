@@ -2,14 +2,15 @@
 
 %borrow-btn {
     border: 1px solid rgb(148, 147, 147);
+    background: $btn-bg;
     border-radius: 4px;
     font-size: 1em;
     padding: 2%;
     margin-top: 5%;
-    color: #af0f0f;
+    color: #fcf9f9;
     cursor: pointer;
 
     &:hover {
-        background: $header-bg;
+        background: $btn-hover;
     }
 }

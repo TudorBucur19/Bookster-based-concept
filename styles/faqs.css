@@ -20,6 +20,9 @@ main {
   -webkit-box-direction: normal;
       -ms-flex-direction: column;
           flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   height: 100%;
   width: 85%;
 }
@@ -35,7 +38,7 @@ main {
   -webkit-box-pack: justify;
       -ms-flex-pack: justify;
           justify-content: space-between;
-  width: 50%;
+  width: 70%;
   background: rgba(200, 200, 201, 0.6);
   font-family: "Montserrat";
   font-size: 1.6em;
@@ -61,10 +64,29 @@ main {
 }
 
 .question-container .question-comp p {
-  padding: 0 1.5%;
+  margin: 0 1.5%;
 }
 
 .question-container .question-comp .fa-color {
   color: #0ce929;
+}
+
+.question-container .answer-comp {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  margin: 1% 0;
+}
+
+.question-container .answer-comp h5 {
+  white-space: nowrap;
+}
+
+.question-container .answer-comp p {
+  margin: 0 1.5%;
+  color: brown;
 }
 /*# sourceMappingURL=faqs.css.map */
