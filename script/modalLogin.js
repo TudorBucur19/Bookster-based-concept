@@ -33,6 +33,4 @@ const createLoginModal = function(){
 } 
 openLoginModal.addEventListener('click', function(){
     createModal(createLoginModal(),"LogIn");
-    
-    
  });
