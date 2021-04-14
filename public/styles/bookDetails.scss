@@ -1,6 +1,10 @@
 @import '../styles/extends/extends.scss';
 @import '../styles/variables/variables.scss';
 
+body {
+    position: absolute;
+}
+
 main {
     display: flex;
     flex-direction: column;
