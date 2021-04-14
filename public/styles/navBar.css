@@ -7,19 +7,19 @@
     padding :20px 3vw;
     background-color: #958ADA;
     
-
 }
 menu a{
     color: black;
 }
 .nav-bar{
-    width: 25vw;
+    width: 400px;
     
 }
 
 .nav-bar ul {
     display: flex;
     justify-content: space-between;
+    /* flex-direction: row-reverse; */
     padding: 0px;
     margin: 0px;
     list-style-type: none;
@@ -32,7 +32,7 @@ menu a{
     font-size: 25px;
     cursor: pointer;
     /* font-weight:600; */
-    margin-left: 20px;
+    margin-left: 18px;
     color: black;
 }
 .nav-bar a:hover {
@@ -54,6 +54,7 @@ menu a{
     height:  50px;
     display: flex;
     align-items: center;
+    margin-right: 100px;
 
 }
 .logo a{
