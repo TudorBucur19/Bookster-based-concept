@@ -1,9 +1,10 @@
-
+@import './mixins/mixins';
 
 body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    height: 100%;
 }
 
 .main-collection {
@@ -27,7 +28,7 @@ body {
     flex-direction: column;
     justify-content: space-evenly;
     align-items: center;
-    width: 20%; 
+    @include grid(4, 2%);
     margin: 2%;
     box-shadow: 10px 10px 6px -6px #777;
 

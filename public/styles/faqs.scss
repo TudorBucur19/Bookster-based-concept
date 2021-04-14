@@ -1,4 +1,4 @@
-
+@import './variables/variables';
 
 main {
     display: flex;
@@ -58,7 +58,7 @@ main {
 
         p {
             margin: 0 1.5%;
-            color: brown;
+            color: $header-bg;
         }
     }
 }
