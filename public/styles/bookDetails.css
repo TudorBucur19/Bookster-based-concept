@@ -13,6 +13,10 @@
   background: #303030c0;
 }
 
+body {
+  position: absolute;
+}
+
 main {
   display: -webkit-box;
   display: -ms-flexbox;
