@@ -27,6 +27,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" />
         <script src="https://www.gstatic.com/firebasejs/8.4.1/firebase-app.js"></script>
+
         <script src="https://www.gstatic.com/firebasejs/8.4.0/firebase-auth.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.4.1/firebase-analytics.js"></script>
         <script src="https://www.gstatic.com/firebasejs/8.4.0/firebase-firestore.js"></script>
@@ -48,24 +49,30 @@
           firebase.analytics();
         </script>
       </head>
-<body>
-  
+      
+  <body>
     <header>
-      <div class = "menu">
-          <div class = "logo">
-            <i class="fas fa-atlas fa-3x"></i>
-            <a href="index.html">Bookster</a>
-          </div>
-          <nav class = "nav-bar">
-            <ul>            
-              <li><a href="bookCollection.html">Books</a></li>
-              <li><a href="aboutUs.html">About</a></li>
-              <li><a href="faqs.html">FAQs</a></li>
-              <li><a class = "login-button">Login</a></li>
-            </ul>
-            
-          </nav>
-      </div><!-- end-menu -->
+      <div class="menu">
+        <div class="logo">
+          <i class="far fa-address-book fa-3x"></i>
+          <a href="index.html">Bookster</a>
+        </div>
+        <nav class="nav-bar">
+          <ul>
+            <li><a href="bookCollection.html">Books</a></li>
+            <li><a href="aboutUs.html">About</a></li>
+            <li><a href="faqs.html">FAQs</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="signed-in" hidden="true">
+              <div class="user-icon"></div>
+              <button class="sign-out-btn">Sign out</button>
+            </li>
+            <li class="signed-out">
+              <a class="login-button">Login</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </header>
     <main class="main-collection">
       <h1 class="section-title">Our Books Collection</h1>
@@ -82,6 +89,40 @@
         <a href="#!"><i class="fab fa-linkedin fa-2x fa-cog"></i></a>
       </div>
     </footer>
+    <!-- modal window with book details -->
+    <div class = "modal-container">
+      <div class = "modal">
+        <!-- Modal header -->
+        <div class = "modal-header">
+          <h2>Book Details</h2>
+          <button class = "close-modal">&#10006</button>
+        </div>
+        <!-- Modal header -->
+         <!-- Modal content -->
+         <div class="modal-content">
+          <section class="book-img">
+              <img src="./assets/bookcover.jpg" alt="book cover">
+              <a href="#!">Get Now!</a>
+          </section>
+  
+          <section class="book-details">
+              <h3>Title: Book Title</h3>
+              <h4>by: Book Author</h4>
+              <h5>Category: Bussiness</h5>
+              <h5>Details:</h5>
+              <p>Lorem ipsum dolor sit amet consectetur 
+                  adipisicing elit. Reiciendis doloremque saepe non 
+                  mollitia eos numquam est eum debitis quo provident?
+              </p>
+              <div>Available: <span>Yes</span></div>
+          </section>
+      </div>        
+        <!-- Modal Content -->
+      </div>
+    </div> 
+    <script src="script/modalLogin.js"></script>
+    <script src="script/modalOpenClose.js"></script>
+    <script src="./script/auth.js"></script>
+    <script src="./script/bookCollection.js"></script>
 </body>
-<script src="./script/bookCollection.js"></script>
 </html>

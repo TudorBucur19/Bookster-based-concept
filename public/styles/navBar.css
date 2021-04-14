@@ -1,67 +1,73 @@
-
-
-.menu{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding :20px 3vw;
-    background-color: #958ADA;
-    
+header {
+  background-color: #958ada;
 }
-menu a{
-    color: black;
-}
-.nav-bar{
-    width: 400px;
-    
+
+.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #958ada;
+  width: 94%;
+  height: 65px;
+  margin: 0 auto;
 }
 
 .nav-bar ul {
-    display: flex;
-    justify-content: space-between;
-    /* flex-direction: row-reverse; */
-    padding: 0px;
-    margin: 0px;
-    list-style-type: none;
-
-      
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px;
+  margin: 0px;
+  list-style-type: none;
 }
 .nav-bar a {
-    
-    list-style-type: none;  
-    font-size: 25px;
-    cursor: pointer;
-    /* font-weight:600; */
-    margin-left: 18px;
-    color: black;
+  list-style-type: none;
+  font-size: 25px;
+  cursor: pointer;
+  /* font-weight:600; */
+  margin-left: 20px;
 }
+
 .nav-bar a:hover {
-    transition-duration: 130ms;
-    color: white;
+  transition-duration: 130ms;
+  color: white;
+}
+
+.nav-bar ul li {
+  margin-left: 35px;
 }
 
 .nav-bar ul li:last-child a {
-    
-      
-    border: rgb(255, 255, 255);
-    border-style: solid;
-    border-radius: 12px;
-    padding: 5px;
-    padding: 5px 8px;
-    
+  border: rgb(255, 255, 255);
+  border-style: solid;
+  border-radius: 12px;
+  padding: 5px;
+  padding: 5px 8px;
 }
-.logo{
-    height:  50px;
-    display: flex;
-    align-items: center;
-    margin-right: 100px;
+.logo {
+  height: 50px;
+  display: flex;
+  align-items: center;
+}
+.logo a {
+  color: black;
+  text-decoration: none;
+  font-size: 30px;
+  font-weight: bold;
+  margin-left: 5px;
+}
 
+.user-icon {
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  box-shadow: 0 5px 15px 1px rgb(0 0 0 / 8%);
 }
-.logo a{
-    color: black;
-    text-decoration: none;
-    font-size: 30px;
-    font-weight: bold;
-    margin-left: 5px;
-    
+
+.user-icon:hover {
+  cursor: pointer;
+  border: 5px solid #958ada;
 }
