@@ -10,7 +10,7 @@
 
 }
 menu a{
-    
+    color: black;
 }
 .nav-bar{
     width: 25vw;
@@ -33,6 +33,7 @@ menu a{
     cursor: pointer;
     /* font-weight:600; */
     margin-left: 20px;
+    color: black;
 }
 .nav-bar a:hover {
     transition-duration: 130ms;
