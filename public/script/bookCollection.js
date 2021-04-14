@@ -20,8 +20,7 @@ const booksCollection = document.querySelector('.collection');
 //   let params = new URLSearchParams();
 //   params.append('testkey', x);
 //   let url = 'bookDetails.html?' + params.toString();
-//   location.href = url;
-  
+//   location.href = url;  
 // })
 // }
 
@@ -47,11 +46,18 @@ const renderBook = function(data, id) {
   let detailsBtn = document.createElement('a');
   detailsBtn.className = "borrow-btn";
   detailsBtn.innerHTML = "Details";
+  
+  detailsBtn.addEventListener('click', function() {
+    createParamasForDetailsPage(id);
+});
 
   bookCard.appendChild(bookImg);
   bookCard.appendChild(bookTitle);
   bookCard.appendChild(bookDescription);
   bookCard.appendChild(detailsBtn);
+
+  
+
 
   return bookCard;
 
@@ -63,5 +69,15 @@ const bookContent = firebase.firestore().collection('BookCollection').get().then
         booksCollection.appendChild(renderBook(doc.data().element, doc.id));
     })
 });
+
+const createParamasForDetailsPage = function(id) {
+  let bookID = id;
+  let params = new URLSearchParams();
+  params.append('bookid', bookID);
+  let url = 'bookDetails.html?' + params.toString();
+  location.href = url;
+}
+
+
 
 
