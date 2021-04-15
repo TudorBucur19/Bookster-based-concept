@@ -74,7 +74,26 @@ main {
   width: 50%;
   margin-left: 2%;
   padding-right: 3%;
+}
+
+.book-container .book-details .book-title {
+  text-align: center;
+}
+
+.book-container .book-details .book-description {
   text-align: justify;
+}
+
+.book-container .book-details > * {
+  margin-bottom: 2%;
+}
+
+.book-container .book-details .categ-span {
+  color: #ce0606;
+}
+
+.book-container .book-details .pages-span {
+  color: #5e16e4;
 }
 
 .book-container .book-borrow {

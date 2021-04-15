@@ -10,11 +10,11 @@ let bookPages = document.querySelector('.book-pages');
 let bookDescription = document.querySelector('.book-description');
 
 const renderBookDetails = function(data) {
-    bookCover.setAttribute('src', `${data.thumbnailUrl}`); 
+    bookCover.setAttribute('src', `${data.thumbnailUrl ? data.thumbnailUrl : './assets/missingCover.jpg'}`); 
     bookTitle.innerHTML = `${data.title}`;
     bookAuthor.innerHTML = `by: ${data.authors[0]}`;
-    bookCategory.innerHTML = `Category: ${data.categories[0]}`;
-    bookPages.innerHTML = `Number of pages: ${data.pageCount}`;
+    bookCategory.innerHTML = `Category: <span class="categ-span">${data.categories[0]}</span>`;
+    bookPages.innerHTML = `Number of pages: <span class="pages-span">${data.pageCount}</span>`;
     bookDescription.innerHTML = `${data.longDescription.slice(0, 660)}`;
 }
 

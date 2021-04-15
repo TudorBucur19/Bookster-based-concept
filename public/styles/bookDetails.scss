@@ -37,7 +37,26 @@ main {
         width: 50%;
         margin-left: 2%;
         padding-right: 3%;
-        text-align: justify;
+
+        .book-title {
+            text-align: center;
+        }
+
+        .book-description {
+            text-align: justify;
+        }
+
+        & > * {
+            margin-bottom: 2%;
+        }
+
+        .categ-span {
+            color: rgb(206, 6, 6);
+        }
+
+        .pages-span {
+            color: rgb(94, 22, 228);
+        }
     }
 
     .book-borrow {
@@ -53,6 +72,8 @@ main {
             @extend %borrow-btn;
         }
     }
+
+    
 }
 
 .comments-container {
