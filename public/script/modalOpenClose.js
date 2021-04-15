@@ -23,6 +23,7 @@
     modal_container.appendChild(modal);
     document.getElementsByTagName("BODY")[0].appendChild(modal_container);
     
+    
 
     
         
@@ -51,6 +52,7 @@ function createModal(contentOfModal, title){
     {
         modal.appendChild(contentOfModal);
         let openModal=()=> {modal_container.style.display = "flex"};openModal();
+        
     }
     
     
