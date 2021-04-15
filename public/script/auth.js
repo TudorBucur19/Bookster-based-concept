@@ -124,6 +124,32 @@ window.addEventListener("load", () => {
   });
 });
 
+// handle borrow book
+
+const getNowBtn = document.querySelector(".getNowButton");
+const modalContainer = document.querySelector(".modal"); //target node for observer
+const borrowBtn = document.querySelector(".borrow-btn");
+const config = { childList: true };
+
+// create an observer instance
+var observer = new MutationObserver(function (mutations) {
+  mutations.forEach(function (mutation) {
+    console.log(mutation);
+    //checking to see if the element exists , because my observer's target is '.modal' , which is also the parrent of the login modal
+    if (document.querySelector(".modal-borrow")) {
+      borrowForm = document.querySelector(".modal-borrow").firstChild;
+      borrowForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        console.log("SUBMITED");
+        observer.disconnect();
+      });
+    }
+  });
+});
+
+// target node and config for the observer
+observer.observe(modalContainer, config);
+
 // handle the links "Your info" and "Books dashboard" from profile page
 
 const yourInformation = document.querySelector(".your-information");
