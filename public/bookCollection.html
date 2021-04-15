@@ -1,54 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="stylesheet" href="./styles/homepage.css" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;1,700&display=swap"
-          rel="stylesheet"
-        />
-        <title>Document</title>
-        <!-- stylepages -->
-        <link rel="stylesheet" href="styles/navBar.css">
-        <link rel="stylesheet" href="styles/footer.css">
-        <link rel="stylesheet" href="styles/bookCollection.css">
-        <link rel="stylesheet" href="styles/bookDetails.css">
-        <link rel="stylesheet" href="styles/modal.css" />
-        <link rel="stylesheet" href="styles/logInRegisterModal.css">
-        <!-- stylepages -->
-        <link rel="preconnect" href="https://fonts.gstatic.com/%22%3E">
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" />
-        <script src="https://www.gstatic.com/firebasejs/8.4.1/firebase-app.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/8.4.0/firebase-auth.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/8.4.1/firebase-analytics.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/8.4.0/firebase-firestore.js"></script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./styles/homepage.css" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Document</title>
+    <!-- stylepages -->
+    <link rel="stylesheet" href="styles/navBar.css" />
+    <link rel="stylesheet" href="styles/footer.css" />
+    <link rel="stylesheet" href="styles/bookCollection.css" />
+    <link rel="stylesheet" href="styles/bookDetails.css" />
+    <link rel="stylesheet" href="styles/modal.css" />
+    <link rel="stylesheet" href="styles/logInRegisterModal.css" />
+    <!-- stylepages -->
+    <link rel="preconnect" href="https://fonts.gstatic.com/%22%3E" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+      integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w=="
+      crossorigin="anonymous"
+    />
+    <script src="https://www.gstatic.com/firebasejs/8.4.1/firebase-app.js"></script>
 
-        <script>
-          // Your web app's Firebase configuration
-          // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-          var firebaseConfig = {
-            apiKey: "AIzaSyBoBchvBfcZJ4pB6Cnyf_RePaxg3vRZzHk",
-            authDomain: "bookster-endava.firebaseapp.com",
-            projectId: "bookster-endava",
-            storageBucket: "bookster-endava.appspot.com",
-            messagingSenderId: "116810068550",
-            appId: "1:116810068550:web:212c8cc3a158fc24005047",
-            measurementId: "G-NFXMTQG1RD"
-          };
-          // Initialize Firebase
-          firebase.initializeApp(firebaseConfig);
-          firebase.analytics();
-        </script>
-      </head>
-      
+    <script src="https://www.gstatic.com/firebasejs/8.4.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.4.1/firebase-analytics.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.4.0/firebase-firestore.js"></script>
+
+    <script>
+      // Your web app's Firebase configuration
+      // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+      var firebaseConfig = {
+        apiKey: "AIzaSyBoBchvBfcZJ4pB6Cnyf_RePaxg3vRZzHk",
+        authDomain: "bookster-endava.firebaseapp.com",
+        projectId: "bookster-endava",
+        storageBucket: "bookster-endava.appspot.com",
+        messagingSenderId: "116810068550",
+        appId: "1:116810068550:web:212c8cc3a158fc24005047",
+        measurementId: "G-NFXMTQG1RD",
+      };
+      // Initialize Firebase
+      firebase.initializeApp(firebaseConfig);
+      firebase.analytics();
+    </script>
+  </head>
+
+
   <body>
     <header>
       <div class="menu">
@@ -75,9 +85,7 @@
     </header>
     <main class="main-collection">
       <h1 class="section-title">Our Books Collection</h1>
-      <section class="collection">
-        
-      </section>
+      <section class="collection"></section>
     </main>
 
     <footer>
@@ -88,14 +96,11 @@
         <a href="#!"><i class="fab fa-linkedin fa-2x fa-cog"></i></a>
       </div>
     </footer>
-
+    <script src="script/modalLogin.js"></script>
+    <script src="script/modalOpenClose.js"></script>
+    <script src="./script/auth.js"></script>
+    <script src="./script/bookCollection.js"></script>
   </body>
-<script src="script/modalLogin.js"></script>
-<script src="script/modalOpenClose.js"></script>
-<script src="./script/bookCollection.js"></script>
 
-<script src="./script/modalLogin.js"></script>
-<script src="./script/modalOpenClose.js"></script>
-<script src="./script/auth.js"></script>
 
 </html>
