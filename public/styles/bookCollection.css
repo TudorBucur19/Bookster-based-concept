@@ -1,15 +1,5 @@
 body {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-          flex-direction: column;
-  -webkit-box-pack: justify;
-      -ms-flex-pack: justify;
-          justify-content: space-between;
-  height: 100%;
+  position: relative;
 }
 
 .main-collection {
@@ -107,7 +97,7 @@ body {
     -webkit-box-align: center;
         -ms-flex-align: center;
             align-items: center;
-    width: 45%;
+    width: 90%;
     margin: 2%;
     -webkit-box-shadow: 10px 10px 6px -6px #777;
             box-shadow: 10px 10px 6px -6px #777;
