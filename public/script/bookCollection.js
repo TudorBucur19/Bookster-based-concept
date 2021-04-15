@@ -3,7 +3,6 @@
 const booksCollection = document.querySelector('.collection');
 
 
-
 const renderBook = function(data, id) {
 
   let bookCard = document.createElement('div');
@@ -86,7 +85,7 @@ function nextPage() {
   displayedPage.textContent = currentPage;
   getBooksList(start, end); 
   } 
-}
+};
 
 const prevBtn = document.querySelector(".prev-page");
 const nextBtn = document.querySelector(".next-page");
@@ -96,10 +95,14 @@ displayedPage.textContent = currentPage;
 prevBtn.addEventListener('click', function(){
   prevPage()
 });
+
 nextBtn.addEventListener('click', function(){
   nextPage()
 });
- 
+
+
+
+
 
 // passing params for details page
 
