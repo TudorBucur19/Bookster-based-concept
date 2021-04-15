@@ -56,31 +56,36 @@ function getBooksList(start, end) {
   })
 }
 
-getBooksList(0, 11);
-
-
 let currentPage = 1;
 let itemsPerPage = 12;
-let start = 0;
-let end = 11;
+let start = currentPage - 1;
+let end = itemsPerPage - 1;
+
+// function is called when page loads, to fill the collection 1st page
+getBooksList(start, end);
+
 
 function prevPage() {
+  if(currentPage > 1){
   currentPage--;
   start -= itemsPerPage;
   end -= itemsPerPage;
   booksCollection.innerHTML = "";
   displayedPage.textContent = currentPage;
-  getBooksList(start, end);  
+  getBooksList(start, end);
+  }  
 };
 
 
 function nextPage() {
+  if (currentPage < Math.ceil(booksList.length / itemsPerPage)) {
   currentPage++;
   start += itemsPerPage;
   end += itemsPerPage;
   booksCollection.innerHTML = "";
   displayedPage.textContent = currentPage;
-  getBooksList(start, end);  
+  getBooksList(start, end); 
+  } 
 }
 
 const prevBtn = document.querySelector(".prev-page");
@@ -96,6 +101,7 @@ nextBtn.addEventListener('click', function(){
 });
  
 
+// passing params for details page
 
 const createParamasForDetailsPage = function(id) {
   let bookID = id;
@@ -103,7 +109,7 @@ const createParamasForDetailsPage = function(id) {
   params.append('bookid', bookID);
   let url = 'bookDetails.html?' + params.toString();
   location.href = url;
-}
+};
 
 
 
