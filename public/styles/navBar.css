@@ -21,9 +21,11 @@ header {
   list-style-type: none;
 }
 .nav-bar a {
+  text-decoration: none;
   list-style-type: none;
   font-size: 25px;
   cursor: pointer;
+  color: black;
   /* font-weight:600; */
   margin-left: 20px;
 }
