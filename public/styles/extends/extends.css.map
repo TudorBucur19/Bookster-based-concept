@@ -3,7 +3,8 @@
     "mappings": "",
     "sources": [
         "extends.scss",
-        "../variables/variables.scss"
+        "../variables/variables.scss",
+        "../mixins/mixins.scss"
     ],
     "names": [],
     "file": "extends.css"

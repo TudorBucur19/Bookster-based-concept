@@ -12,10 +12,10 @@ let bookDescription = document.querySelector('.book-description');
 const renderBookDetails = function(data) {
     bookCover.setAttribute('src', `${data.thumbnailUrl}`); 
     bookTitle.innerHTML = `${data.title}`;
-    bookAuthor.innerHTML = `${data.authors[0]}`;
+    bookAuthor.innerHTML = `by: ${data.authors[0]}`;
     bookCategory.innerHTML = `Category: ${data.categories[0]}`;
     bookPages.innerHTML = `Number of pages: ${data.pageCount}`;
-    bookDescription.innerHTML = `${data.longDescription}`;
+    bookDescription.innerHTML = `${data.longDescription.slice(0, 660)}`;
 }
 
 
