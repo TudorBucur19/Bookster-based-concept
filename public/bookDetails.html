@@ -30,26 +30,26 @@
     <link rel="stylesheet" href="styles/modalBorrow.css" />
 
     <script src="https://www.gstatic.com/firebasejs/8.4.1/firebase-app.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/8.4.0/firebase-auth.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/8.4.1/firebase-analytics.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/8.4.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.4.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.4.1/firebase-analytics.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.4.0/firebase-firestore.js"></script>
 
-        <script>
-          // Your web app's Firebase configuration
-          // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-          var firebaseConfig = {
-            apiKey: "AIzaSyBoBchvBfcZJ4pB6Cnyf_RePaxg3vRZzHk",
-            authDomain: "bookster-endava.firebaseapp.com",
-            projectId: "bookster-endava",
-            storageBucket: "bookster-endava.appspot.com",
-            messagingSenderId: "116810068550",
-            appId: "1:116810068550:web:212c8cc3a158fc24005047",
-            measurementId: "G-NFXMTQG1RD"
-          };
-          // Initialize Firebase
-          firebase.initializeApp(firebaseConfig);
-          firebase.analytics();
-        </script>
+    <script>
+      // Your web app's Firebase configuration
+      // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+      var firebaseConfig = {
+        apiKey: "AIzaSyBoBchvBfcZJ4pB6Cnyf_RePaxg3vRZzHk",
+        authDomain: "bookster-endava.firebaseapp.com",
+        projectId: "bookster-endava",
+        storageBucket: "bookster-endava.appspot.com",
+        messagingSenderId: "116810068550",
+        appId: "1:116810068550:web:212c8cc3a158fc24005047",
+        measurementId: "G-NFXMTQG1RD",
+      };
+      // Initialize Firebase
+      firebase.initializeApp(firebaseConfig);
+      firebase.analytics();
+    </script>
     <title>Book Details</title>
   </head>
   <body>
@@ -65,7 +65,13 @@
             <li><a href="aboutUs.html">About</a></li>
             <li><a href="faqs.html">FAQs</a></li>
             <li><a href="contact.html">Contact</a></li>
-            <li><a class="login-button">Login</a></li>
+            <li class="signed-in" hidden="true">
+              <div class="user-icon"></div>
+              <button class="sign-out-btn">Sign out</button>
+            </li>
+            <li class="signed-out">
+              <a class="login-button">Login</a>
+            </li>
           </ul>
         </nav>
       </div>
@@ -97,7 +103,6 @@
             asperiores inventore quos rem esse!
           </p>
         </section>
-
 
         <section class="book-borrow">
           <a class = "getNowButton">Get Now!</a>
@@ -140,12 +145,14 @@
         <a href="#!"><i class="fab fa-linkedin fa-2x fa-cog"></i></a>
       </div>
     </footer>
-  </body>
-  <script src="script/borrowBookModalFormular.js"></script>
+    <script src="./script/bookDetails.js"></script>
+    <script src="script/modalLogin.js"></script>
+    <script src="script/modalOpenClose.js"></script>
+    <script src="script/auth.js"></script>
+    <script src="script/borrowBookModalFormular.js"></script>
   <script src="./script/bookDetails.js"></script>
-  
   <script src="script/modalOpenClose.js"></script>
+  </body>
   
   
 </html>
-

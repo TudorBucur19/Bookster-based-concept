@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="styles/navBar.css" />
     <link rel="stylesheet" href="styles/footer.css" />
     <link rel="stylesheet" href="styles/modal.css" />
+    <link rel="stylesheet" href="styles/profile.css" />
     <link rel="stylesheet" href="styles/logInRegisterModal.css" />
     <!-- stylepages -->
     <link rel="preconnect" href="https://fonts.gstatic.com/%22%3E" />
@@ -86,15 +87,40 @@
       <!-- end-menu -->
     </header>
     <!-- Header -->
-
-    <main>
-      <div class="user-data">
-        <p class="user-name">Username:</p>
+    <main class="profile-main">
+      <div class="profile-content">
+        <div class="user-data">
+          <div class="user-data-info">
+            <div class="user-avatar"></div>
+            <div class="user-name">Username:</div>
+          </div>
+          <div class="user-data-menu">
+            <ul>
+              <li class="your-information-btn">Your information</li>
+              <li class="books-dashboard-btn">Books dashboard</li>
+            </ul>
+          </div>
+        </div>
+        <div class="user-content">
+          <div class="your-information">
+            <p>info</p>
+          </div>
+          <div class="books-dashboard">
+            <p>books</p>
+          </div>
+        </div>
+      </div>
+      <div class="restricted-content">
+        <img src="./assets/restricted.svg" />
+        <p>You can not access this page unless you are logged in!</p>
       </div>
     </main>
 
     <!-- Footer -->
-    <footer>
+
+    <!-- footer parent exists because i needed a relative positioned parent for the footer container -->
+
+    <footer class="profile-footer">
       <p>Copyright@baNaNa</p>
 
       <div class="social-media-links">
@@ -103,6 +129,7 @@
         <a href="#!"><i class="fab fa-linkedin fa-2x fa-cog"></i></a>
       </div>
     </footer>
+
     <!-- Footer -->
 
     <script src="script/modalLogin.js"></script>
