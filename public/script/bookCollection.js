@@ -35,19 +35,67 @@ const renderBook = function(data, id) {
   bookCard.appendChild(bookDescription);
   bookCard.appendChild(detailsBtn);
 
-  
-
-
   return bookCard;
-
 }
 
 
-const bookContent = firebase.firestore().collection('BookCollection').get().then(snapshot => {
-    snapshot.docs.forEach(doc => {      
-        booksCollection.appendChild(renderBook(doc.data().element, doc.id));
-    })
+let booksList = [];
+
+function getBooksList(start, end) {
+  firebase.firestore().collection('BookCollection').get().then(snapshot => {
+    booksList = snapshot.docs.map(doc => (
+      {
+        id: doc.id,
+        book: doc.data().element
+      }
+    ));
+    
+      for (let i = start; i <= end; i++) {    
+        booksCollection.appendChild(renderBook(booksList[i].book, booksList[i].id))
+        }
+  })
+}
+
+getBooksList(0, 11);
+
+
+let currentPage = 1;
+let itemsPerPage = 12;
+let start = 0;
+let end = 11;
+
+function prevPage() {
+  currentPage--;
+  start -= itemsPerPage;
+  end -= itemsPerPage;
+  booksCollection.innerHTML = "";
+  displayedPage.textContent = currentPage;
+  getBooksList(start, end);  
+};
+
+
+function nextPage() {
+  currentPage++;
+  start += itemsPerPage;
+  end += itemsPerPage;
+  booksCollection.innerHTML = "";
+  displayedPage.textContent = currentPage;
+  getBooksList(start, end);  
+}
+
+const prevBtn = document.querySelector(".prev-page");
+const nextBtn = document.querySelector(".next-page");
+const displayedPage = document.querySelector(".displayed-page");
+displayedPage.textContent = currentPage;
+
+prevBtn.addEventListener('click', function(){
+  prevPage()
 });
+nextBtn.addEventListener('click', function(){
+  nextPage()
+});
+ 
+
 
 const createParamasForDetailsPage = function(id) {
   let bookID = id;
@@ -58,5 +106,27 @@ const createParamasForDetailsPage = function(id) {
 }
 
 
+
+ 
+
+
+
+
+
+
+// const getBooksList = async () => {
+//   let booksRef = firebase.firestore().collection('BookCollection');
+//   let books = await booksRef.get();
+//   console.log(books.docs);
+//   booksList =  books.docs.map((doc) => (
+//     {
+//         id: doc.id,
+//         book: doc.data().element
+//     })
+//   )
+//   return booksList;
+
+// }
+//  console.log(getBooksList());
 
 
