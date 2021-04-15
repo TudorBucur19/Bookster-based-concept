@@ -44,6 +44,11 @@ header {
   padding: 5px;
   padding: 5px 8px;
 }
+
+.login-button {
+  display: none;
+}
+
 .logo {
   height: 50px;
   display: flex;

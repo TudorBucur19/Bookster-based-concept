@@ -57,7 +57,13 @@
             <li><a href="aboutUs.html">About</a></li>
             <li><a href="faqs.html">FAQs</a></li>
             <li><a href="contact.html">Contact</a></li>
-            <li><a class="login-button">Login</a></li>
+            <li class="signed-in" hidden="true">
+              <div class="user-icon"></div>
+              <button class="sign-out-btn">Sign out</button>
+            </li>
+            <li class="signed-out">
+              <a class="login-button">Login</a>
+            </li>
           </ul>
         </nav>
       </div>
@@ -131,8 +137,9 @@
         <a href="#!"><i class="fab fa-linkedin fa-2x fa-cog"></i></a>
       </div>
     </footer>
+    <script src="./script/bookDetails.js"></script>
+    <script src="script/modalLogin.js"></script>
+    <script src="script/modalOpenClose.js"></script>
+    <script src="script/auth.js"></script>
   </body>
-  <script src="./script/bookDetails.js"></script>
-  <script src="script/modalLogin.js"></script>
-  <script src="script/modalOpenClose.js"></script>
 </html>
