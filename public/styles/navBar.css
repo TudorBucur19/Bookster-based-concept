@@ -76,5 +76,8 @@ header {
 
 .user-icon:hover {
   cursor: pointer;
-  border: 5px solid #958ada;
+  border: 2px solid #ffffff;
+}
+.sign-out-btn{
+  display: none !important;
 }

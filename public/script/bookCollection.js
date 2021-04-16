@@ -29,6 +29,7 @@ const renderBook = function(data, id) {
     createParamasForDetailsPage(id);
 });
 
+
   bookCard.appendChild(bookImg);
   bookCard.appendChild(bookTitle);
   bookCard.appendChild(bookDescription);
@@ -48,13 +49,18 @@ function getBooksList(start, end) {
         book: doc.data().element
       }
     ));
-    let bookCollectionAux = document.createElement('section');
+    let bookCollectionAux = document.createElement('div');
+     bookCollectionAux.className = "collection";
     
       for (let i = start; i <= end; i++) {    
         bookCollectionAux.appendChild(renderBook(booksList[i].book, booksList[i].id))
         }
-        booksCollection.innerHTML = bookCollectionAux.innerHTML;
-        bookCollectionAux.innerHTML = '';
+          booksCollection.innerHTML = '';
+          booksCollection.appendChild(bookCollectionAux)
+       
+        
+
+        
   })
 }
 
