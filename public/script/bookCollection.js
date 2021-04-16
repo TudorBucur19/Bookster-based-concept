@@ -48,10 +48,13 @@ function getBooksList(start, end) {
         book: doc.data().element
       }
     ));
+    let bookCollectionAux = document.createElement('section');
     
       for (let i = start; i <= end; i++) {    
-        booksCollection.appendChild(renderBook(booksList[i].book, booksList[i].id))
+        bookCollectionAux.appendChild(renderBook(booksList[i].book, booksList[i].id))
         }
+        booksCollection.innerHTML = bookCollectionAux.innerHTML;
+        bookCollectionAux.innerHTML = '';
   })
 }
 
@@ -69,7 +72,6 @@ function prevPage() {
   currentPage--;
   start -= itemsPerPage;
   end -= itemsPerPage;
-  booksCollection.innerHTML = "";
   displayedPage.textContent = currentPage;
   getBooksList(start, end);
   }  
@@ -81,7 +83,6 @@ function nextPage() {
   currentPage++;
   start += itemsPerPage;
   end += itemsPerPage;
-  booksCollection.innerHTML = "";
   displayedPage.textContent = currentPage;
   getBooksList(start, end); 
   } 
