@@ -19,7 +19,7 @@ let bookPages = document.querySelector(".book-pages");
 let bookDescription = document.querySelector(".book-description");
 
 
-
+// try to call bookslist array instead of database
 if (currentBookId) {
   const bookDetails = firebase
     .firestore()

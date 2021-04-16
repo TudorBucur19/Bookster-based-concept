@@ -78,6 +78,15 @@ main {
 
 .book-info .book-details .book-title {
   text-align: center;
+  font-size: 2em;
+}
+
+.book-info .book-details .book-author {
+  font-size: 1.3em;
+}
+
+.book-info .book-details .book-category {
+  font-size: 1em;
 }
 
 .book-info .book-details .book-description {
