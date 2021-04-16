@@ -66,14 +66,14 @@ let end = itemsPerPage - 1;
 // function is called when page loads, to fill the collection 1st page
 getBooksList(start, end);
 
-
+// may be optimized
 function prevPage() {
   if(currentPage > 1){
-  currentPage--;
-  start -= itemsPerPage;
-  end -= itemsPerPage;
-  displayedPage.textContent = currentPage;
-  getBooksList(start, end);
+    currentPage--;
+    start -= itemsPerPage;
+    end = start + itemsPerPage - 1;
+    displayedPage.textContent = currentPage;
+    getBooksList(start, end);
   }  
 };
 
