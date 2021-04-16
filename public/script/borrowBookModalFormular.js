@@ -1,10 +1,12 @@
 const getNowButton = document.querySelector('.getNowButton');
-const createRegisterModal2 = function () {
+const createBorrowForm = function () {
     let modal_content = document.createElement("div");
     modal_content.className = "modal-borrow";
   
     let form = document.createElement("form");
     form.className="borrow-form";
+    //form.addEventListener('submit',stayOnPage());
+    
 
     let firstAndLastNameContainer = document.createElement('div');
     firstAndLastNameContainer.className  = 'container-of-two-inputs'
@@ -18,8 +20,8 @@ const createRegisterModal2 = function () {
     lastNameInnput.type = 'text';
 
     let phoneNumerInput = document.createElement('input');
-    phoneNumerInput.name = 'phone';
-    phoneNumerInput.type = 'tel';
+    // phoneNumerInput.name = 'phone';
+    phoneNumerInput.type = 'text';
     phoneNumerInput.id = 'phone';
 
     let streetAdressInnput = document.createElement('input');
@@ -79,7 +81,7 @@ function creareInputNumberByCountry (){
   
   getNowButton.addEventListener('click', function(){
       
-    createModal(createRegisterModal2(), 'Borrow: '+document.querySelector('.book-title').innerHTML);
+    createModal(createBorrowForm(), 'Borrow: '+document.querySelector('.book-title').innerHTML);
     creareInputNumberByCountry ();
     
     
@@ -89,3 +91,9 @@ function creareInputNumberByCountry (){
    
  
   })
+  // function stayOnPage(){
+  //   let params = new URLSearchParams(window.location.search);
+  //   const currentBookId = params.get('bookid');
+  //   let url = 'bookDetails.html?' + params.toString();
+  //   location.href = url;
+  // }
