@@ -1,0 +1,83 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.header {
+  margin: 0;
+}
+
+.profile-content {
+  display: none;
+}
+
+.restricted-content {
+  display: none;
+  width: 100%;
+  height: 80%;
+}
+
+.restricted-content img {
+  height: 500px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  margin-top: 100px;
+}
+
+.restricted-content p {
+  font-size: 2em;
+  text-align: center;
+  margin-top: 25px;
+  font-weight: bold;
+  font-family: "Montserrat";
+}
+
+.restricted {
+  display: none;
+}
+
+.profile-main {
+  height: 900px;
+}
+
+.profile-content {
+  height: 100%;
+  width: 100%;
+  display: flex;
+}
+
+.user-data {
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+  background-color: #f3f3f3;
+  border-right: 2px solid #aaaaaa;
+}
+
+.user-data-info {
+  height: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  border-bottom: 2px solid #aaaaaa;
+}
+
+.user-data-menu {
+  height: 70%;
+}
+.user-avatar {
+  border: 1px solid red;
+  border-radius: 50%;
+  height: 130px;
+  width: 130px;
+}
+.user-content {
+  width: 80%;
+}
+
+.your-information {
+  display: none;
+}

@@ -94,26 +94,81 @@ signOutBtn.addEventListener("click", () => {
 
 const userIcon = document.querySelector(".user-icon");
 const userName = document.querySelector(".user-name");
+const profilePageContent = document.querySelector(".profile-content");
+const restrictedContent = document.querySelector(".restricted-content");
 
-auth.onAuthStateChanged((user) => {
-  // is logged in
-  if (user) {
-    signedOut.hidden = true;
-    signedIn.hidden = false;
-    userIcon.style.backgroundImage = `url('${user.photoURL}')`;
+window.addEventListener("load", () => {
+  auth.onAuthStateChanged((user) => {
+    // is logged in
+    if (user) {
+      document.querySelector(".login-button").style.display = "none";
+      profilePageContent ? (profilePageContent.style.display = "flex") : null;
+      restrictedContent ? (restrictedContent.style.display = "none") : null;
 
-    userName ? (userName.innerText += ` ${user.displayName}`) : null; // to prevent an error if we are on another page than profile.html and the userName is not defined
-    console.log("accesed");
-  }
-  //is NOT logged in
-  else {
-    signedOut.hidden = false;
-    signedIn.hidden = true;
-    if (window.location.pathname === "/baNaNa/public/profile.html") {
-      console.log("restricted");
+      signedOut.hidden = true;
+      signedIn.hidden = false;
+      userIcon.style.backgroundImage = `url('${user.photoURL}')`;
+      userName ? (userName.innerText += ` ${user.displayName}`) : null; // to prevent an error if we are on another page than profile.html and the userName is not defined
     }
-  }
+    //is NOT logged in
+    else {
+      signedOut.hidden = false;
+      signedIn.hidden = true;
+      document.querySelector(".login-button").style.display = "inline-block";
+      if (window.location.pathname === "/baNaNa/public/profile.html") {
+        document.querySelector(".profile-content").style.display = "none";
+        document.querySelector(".restricted-content").style.display =
+          "inline-block";
+      }
+    }
+  });
 });
+
+// handle borrow book
+
+const getNowBtn = document.querySelector(".getNowButton");
+const modalContainer = document.querySelector(".modal"); //target node for observer
+const borrowBtn = document.querySelector(".borrow-btn");
+const config = { childList: true };
+
+// create an observer instance
+var observer = new MutationObserver(function (mutations) {
+  mutations.forEach(function (mutation) {
+    console.log(mutation);
+    //checking to see if the element exists , because my observer's target is '.modal' , which is also the parrent of the login modal
+    if (document.querySelector(".modal-borrow")) {
+      borrowForm = document.querySelector(".modal-borrow").firstChild;
+      borrowForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        console.log("SUBMITED");
+        observer.disconnect();
+      });
+    }
+  });
+});
+
+// target node and config for the observer
+observer.observe(modalContainer, config);
+
+// handle the links "Your info" and "Books dashboard" from profile page
+
+const yourInformation = document.querySelector(".your-information");
+const yourInformationBtn = document.querySelector(".your-information-btn");
+const booksDashboard = document.querySelector(".books-dashboard");
+const booksDashboardBtn = document.querySelector(".books-dashboard-btn");
+
+if (yourInformationBtn) {
+  yourInformationBtn.addEventListener("click", () => {
+    yourInformation.style.display = "inline-block";
+    booksDashboard.style.display = "none";
+  });
+}
+if (booksDashboardBtn) {
+  booksDashboardBtn.addEventListener("click", () => {
+    yourInformation.style.display = "none";
+    booksDashboard.style.display = "inline-block";
+  });
+}
 
 userIcon.addEventListener("click", () => {
   window.location.replace("http://127.0.0.1:5500/baNaNa/public/profile.html");
