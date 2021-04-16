@@ -67,11 +67,11 @@ body {
 .pagination-btns {
     display: flex;
     justify-content: space-around;
-    width: 30%;
+    width: 20%;
     align-self: center;
     margin: 3% 0;
 
-    .displayed-page {
+    .displayed-pageNr {
         font-size: 2em;
     }
 
@@ -81,6 +81,19 @@ body {
         }
     }
 }
+
+@media (max-width: 780px) {
+
+    .collection {
+        width: 95%;
+
+        .collection-item {
+            width: 45%;
+        }
+    }
+}
+
+
 
 @media (max-width: 480px) {
 

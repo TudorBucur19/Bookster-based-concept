@@ -97,7 +97,7 @@ function nextPage() {
 
 const prevBtn = document.querySelector(".prev-page");
 const nextBtn = document.querySelector(".next-page");
-const displayedPage = document.querySelector(".displayed-page");
+const displayedPage = document.querySelector(".displayed-pageNr");
 displayedPage.textContent = currentPage;
 
 prevBtn.addEventListener('click', function(){
