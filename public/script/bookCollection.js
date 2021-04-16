@@ -83,6 +83,7 @@ function nextPage() {
   currentPage++;
   start += itemsPerPage;
   end += itemsPerPage;
+  end = end > booksList.length -1 ? booksList.length -1 : end;
   displayedPage.textContent = currentPage;
   getBooksList(start, end); 
   } 
