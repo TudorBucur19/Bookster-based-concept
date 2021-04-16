@@ -49,6 +49,7 @@ function getBooksList(start, end) {
       }
     ));
     let bookCollectionAux = document.createElement('section');
+    // bookCollectionAux.className = ".collection";
     
       for (let i = start; i <= end; i++) {    
         bookCollectionAux.appendChild(renderBook(booksList[i].book, booksList[i].id))
