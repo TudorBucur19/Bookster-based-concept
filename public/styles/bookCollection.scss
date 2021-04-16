@@ -64,6 +64,24 @@ body {
     }    
 }
 
+.pagination-btns {
+    display: flex;
+    justify-content: space-around;
+    width: 30%;
+    align-self: center;
+    margin: 3% 0;
+
+    .displayed-page {
+        font-size: 2em;
+    }
+
+    .prev-page, .next-page {
+        &:hover {
+            transform: scale(1.2);
+        }
+    }
+}
+
 @media (max-width: 480px) {
 
     .collection-item {
@@ -73,6 +91,9 @@ body {
         align-items: center;
         width: 90%; 
         margin: 2%;
-        box-shadow: 10px 10px 6px -6px #777;
+    }
+
+    .pagination-btns {
+        width: 80%;
     }
 }
