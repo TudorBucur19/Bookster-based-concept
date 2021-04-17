@@ -78,6 +78,7 @@ header {
   cursor: pointer;
   border: 2px solid #ffffff;
 }
-.sign-out-btn{
+
+/* .sign-out-btn{
   display: none !important;
-}
+} */
