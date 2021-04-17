@@ -180,7 +180,16 @@ var observer = new MutationObserver(function (mutations) {
                   state: borrowState.value,
                   zip: borrowZip.value,
                 },
-              });
+              })
+              .catch((err) => console.log(err.message));
+            db.collection("BookCollection")
+              .doc(currentBookId)
+              .update({
+                "element.borrowed": "true", //mark the book as borrowed in the db
+              })
+              .catch((err) => console.log(err.message));
+            getNowBtn.innerText = "Borrowed";
+            getNowBtn.style.backgroundColor = "green";
             modalContainer.parentElement.style.display = "none";
             observer.disconnect();
           } else {

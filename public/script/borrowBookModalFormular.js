@@ -90,10 +90,13 @@ function creareInputNumberByCountry() {
   });
 }
 
-getNowButton.addEventListener("click", function () {
+getNowButton.addEventListener("click", borrowModalEventListener);
+
+//added a named function because i need to later remove the eventListener if a certain book is borrowed
+function borrowModalEventListener() {
   createModal(
     createBorrowModal(),
     "Borrow: " + document.querySelector(".book-title").innerHTML
   );
   creareInputNumberByCountry();
-});
+}
