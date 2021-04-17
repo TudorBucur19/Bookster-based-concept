@@ -1,16 +1,16 @@
-.borrow-form{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 0px 20px;
+.borrow-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0px 20px;
 }
-.borrow-form *{
-    outline: none;
-    /* margin-bottom: 10px; */
+.borrow-form * {
+  outline: none;
+  /* margin-bottom: 10px; */
 }
-.borrow-form input{
-    width: 100%;
+.borrow-form input {
+  width: 100%;
   padding: 20px 20px;
   border-radius: 13px;
   border: none;
@@ -22,24 +22,22 @@
   font-weight: bold;
   margin-bottom: 2vh;
 }
-.iti{
-    margin-bottom: 2vh;
-    width: 100%;
+.iti {
+  margin-bottom: 2vh;
+  width: 100%;
 }
-.iti div{
-    border-radius: 12px;
+.iti div {
+  border-radius: 12px;
 }
-.container-of-two-inputs{
-    display: flex;
-    justify-content: space-between;
-
+.container-of-two-inputs {
+  display: flex;
+  justify-content: space-between;
 }
-.container-of-two-inputs input{
-    
-    width: 48%;
+.container-of-two-inputs input {
+  width: 48%;
 }
-.borrow-form button{
-    background-color: #303030;
+.borrow-form button {
+  background-color: #303030;
   border-radius: 13px;
   border: none;
   font-size: 1vw;
@@ -50,7 +48,11 @@
   outline: none;
   margin-bottom: 2vh;
 }
-.borrow-form button:hover{
-    background-color: #303030da;
+.borrow-form button:hover {
+  background-color: #303030da;
+}
 
+.borrow-form p {
+  color: crimson;
+  font-size: 1.3em;
 }

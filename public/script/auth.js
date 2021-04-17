@@ -1,4 +1,5 @@
 const auth = firebase.auth();
+const db = firebase.firestore();
 
 const signedOut = document.querySelector(".signed-out");
 const signedIn = document.querySelector(".signed-in");
@@ -27,6 +28,15 @@ loginBtn.addEventListener("click", () => {
       firebase
         .auth()
         .createUserWithEmailAndPassword(emailInput.value, passInput.value)
+        .then((credentials) => {
+          let myBooks = db.collection("users").doc(credentials.user.uid);
+
+          myBooks.set({
+            myBooks: [],
+            borrowedBooks: [],
+            userAddress: {},
+          });
+        })
         .then(() => {
           firebase
             .auth()
@@ -138,10 +148,45 @@ var observer = new MutationObserver(function (mutations) {
     //checking to see if the element exists , because my observer's target is '.modal' , which is also the parrent of the login modal
     if (document.querySelector(".modal-borrow")) {
       borrowForm = document.querySelector(".modal-borrow").firstChild;
+      borrowMessage = document.querySelector(".borrow-message");
+      borrowFirstName = document.querySelector(".firstname-borrow");
+      borrowLastName = document.querySelector(".lastname-borrow");
+      borrowPhoneNr = document.querySelector("#phone");
+      borrowAddress = document.querySelector(".street-address-borrow");
+      borrowCity = document.querySelector(".city-input-borrow");
+      borrowState = document.querySelector(".state-borrow");
+      borrowZip = document.querySelector(".zip-code-borrow");
+
       borrowForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        console.log("SUBMITED");
-        observer.disconnect();
+        auth.onAuthStateChanged((user) => {
+          if (user) {
+            let params = new URLSearchParams(window.location.search);
+            const currentBookId = params.get("bookid");
+
+            //add the book to the coresponding user when he rents a book
+            db.collection("users")
+              .doc(user.uid)
+              .update({
+                borrowedBooks: firebase.firestore.FieldValue.arrayUnion(
+                  `${currentBookId}`
+                ),
+                userAddress: {
+                  firstname: borrowFirstName.value,
+                  lastname: borrowLastName.value,
+                  phone: borrowPhoneNr.value,
+                  address: borrowAddress.value,
+                  city: borrowCity.value,
+                  state: borrowState.value,
+                  zip: borrowZip.value,
+                },
+              });
+            modalContainer.parentElement.style.display = "none";
+            observer.disconnect();
+          } else {
+            borrowMessage.innerText = "You need to be logged in first!";
+          }
+        });
       });
     }
   });
@@ -149,6 +194,7 @@ var observer = new MutationObserver(function (mutations) {
 
 // target node and config for the observer
 observer.observe(modalContainer, config);
+// observer.disconnect();
 
 // handle the links "Your info" and "Books dashboard" from profile page
 

@@ -8,44 +8,58 @@ const createBorrowModal = function () {
 
   let firstAndLastNameContainer = document.createElement("div");
   firstAndLastNameContainer.classList.add("container-of-two-inputs");
-  // firstAndLastNameContainer.className = "container-of-two-inputs";
 
   let firstNameInput = document.createElement("input");
   firstNameInput.placeholder = "First Name";
+  firstNameInput.classList.add("firstname-borrow");
+  firstNameInput.required = true;
 
   let lastNameInnput = document.createElement("input");
   lastNameInnput.placeholder = "Last Name";
   lastNameInnput.type = "text";
+  lastNameInnput.classList.add("lastname-borrow");
+  lastNameInnput.required = true;
 
   let phoneNumerInput = document.createElement("input");
   // phoneNumerInput.name = "phone";
   phoneNumerInput.type = "text";
   phoneNumerInput.id = "phone";
+  phoneNumerInput.required = true;
 
   let streetAdressInnput = document.createElement("input");
   streetAdressInnput.placeholder = "Street Adress";
   streetAdressInnput.type = "text";
+  streetAdressInnput.classList.add("street-address-borrow");
+  streetAdressInnput.required = true;
 
   let cityAndStateContainer = document.createElement("div");
   cityAndStateContainer.classList.add("container-of-two-inputs");
-  // cityAndStateContainer.className = "container-of-two-inputs";
 
   let cityInnput = document.createElement("input");
   cityInnput.placeholder = "City";
   cityInnput.type = "text";
+  cityInnput.classList.add("city-input-borrow");
+  cityInnput.required = true;
 
   let stateProvinceInnput = document.createElement("input");
   stateProvinceInnput.placeholder = "State / Province";
   stateProvinceInnput.type = "text";
+  stateProvinceInnput.classList.add("state-borrow");
+  stateProvinceInnput.required = true;
 
   let zipCodeInnput = document.createElement("input");
   zipCodeInnput.placeholder = "Postal / Zip Code";
   zipCodeInnput.type = "text";
   zipCodeInnput.pattern = "[0-9]*";
+  zipCodeInnput.classList.add("zip-code-borrow");
+  zipCodeInnput.required = true;
 
   let submitBorrwButton = document.createElement("button");
   submitBorrwButton.type = "submit";
   submitBorrwButton.innerText = "Borrow";
+
+  let borrowFormMessage = document.createElement("p");
+  borrowFormMessage.classList.add("borrow-message");
 
   firstAndLastNameContainer.appendChild(firstNameInput);
   firstAndLastNameContainer.appendChild(lastNameInnput);
@@ -60,6 +74,7 @@ const createBorrowModal = function () {
   form.appendChild(cityAndStateContainer);
   form.appendChild(zipCodeInnput);
   form.appendChild(submitBorrwButton);
+  form.appendChild(borrowFormMessage);
 
   return modal_content;
 };
