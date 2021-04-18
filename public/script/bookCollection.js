@@ -2,6 +2,14 @@
 
 const booksCollection = document.querySelector('.collection');
 
+const createParamasForDetailsPage = function(id) {
+  let bookID = id;
+  let params = new URLSearchParams();
+  params.append('bookid', bookID);
+  let url = 'bookDetails.html?' + params.toString();
+  location.href = url;
+};
+
 
 const renderBook = function(data, id) {
 
@@ -58,13 +66,13 @@ getDbCollection().then(() => getBooksPageList(start, itemsPerPage));
 
 // passing params for details page
 
-const createParamasForDetailsPage = function(id) {
-  let bookID = id;
-  let params = new URLSearchParams();
-  params.append('bookid', bookID);
-  let url = 'bookDetails.html?' + params.toString();
-  location.href = url;
-};
+// const createParamasForDetailsPage = function(id) {
+//   let bookID = id;
+//   let params = new URLSearchParams();
+//   params.append('bookid', bookID);
+//   let url = 'bookDetails.html?' + params.toString();
+//   location.href = url;
+// };
 //------------------------------------------------
 
 
@@ -114,3 +122,6 @@ function switchPage(direction) {
 
 
 
+  
+
+  

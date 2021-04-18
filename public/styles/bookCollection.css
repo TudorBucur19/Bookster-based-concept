@@ -103,7 +103,16 @@ body {
           transform: scale(1.2);
 }
 
-@media only screen and (max-width: 480px) {
+@media (min-width: 481px) and (max-width: 780px) {
+  .collection {
+    width: 95%;
+  }
+  .collection .collection-item {
+    width: 45%;
+  }
+}
+
+@media (max-width: 480px) {
   .collection-item {
     display: -webkit-box;
     display: -ms-flexbox;
@@ -123,15 +132,6 @@ body {
   }
   .pagination-btns {
     width: 80%;
-  }
-}
-
-@media only screen and (max-width: 780px) {
-  .collection {
-    width: 95%;
-  }
-  .collection .collection-item {
-    width: 45%;
   }
 }
 /*# sourceMappingURL=bookCollection.css.map */

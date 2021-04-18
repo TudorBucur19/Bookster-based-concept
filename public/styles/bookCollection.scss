@@ -82,7 +82,18 @@ body {
     }
 }
 
-@media only screen and (max-width: 480px) {
+@media (min-width: 481px) and (max-width: 780px) {
+
+    .collection {
+        width: 95%;
+
+        .collection-item {
+            width: 45%;
+        }
+    }
+}
+
+@media (max-width: 480px) {
 
     .collection-item {
         display: flex;
@@ -99,16 +110,7 @@ body {
 }
 
 
-@media only screen and (max-width: 780px) {
 
-    .collection {
-        width: 95%;
-
-        .collection-item {
-            width: 45%;
-        }
-    }
-}
 
 
 
