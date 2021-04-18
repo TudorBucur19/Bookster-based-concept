@@ -1,6 +1,7 @@
 // reading data from database and filling the books collection
 
-const booksCollection = document.querySelector('.collection');
+const booksCollection = document.querySelector(".collection");
+
 
 const createParamasForDetailsPage = function(id) {
   let bookID = id;
@@ -11,32 +12,36 @@ const createParamasForDetailsPage = function(id) {
 };
 
 
-const renderBook = function(data, id) {
+const renderBook = function (data, id) {
+  let bookCard = document.createElement("div");
+  bookCard.className = "collection-item";
 
-  let bookCard = document.createElement('div');
-  bookCard.className = 'collection-item';
+  let bookImg = document.createElement("img");
+  bookImg.className = "item-img";
+  bookImg.src = `${
+    data.thumbnailUrl ? data.thumbnailUrl : "./assets/missingcover.jpg"
+  }`;
+  bookImg.alt = "Book cover";
 
-  let bookImg = document.createElement('img');
-  bookImg.className = 'item-img';
-  bookImg.src = `${data.thumbnailUrl ? data.thumbnailUrl : "./assets/missingcover.jpg"}`;
-  bookImg.alt = 'Book cover';
-
-  let bookTitle = document.createElement('h6');
-  bookTitle.className = 'item-title';
+  let bookTitle = document.createElement("h6");
+  bookTitle.className = "item-title";
   bookTitle.innerHTML = `${data.title}`;
 
-  let bookDescription = document.createElement('div');
-  bookDescription.className = 'item-desc';
-  bookDescription.innerHTML = `${data.longDescription ? data.longDescription.slice(0, 100) + '...' : 'Description unavailable'}`;
+  let bookDescription = document.createElement("div");
+  bookDescription.className = "item-desc";
+  bookDescription.innerHTML = `${
+    data.longDescription
+      ? data.longDescription.slice(0, 100) + "..."
+      : "Description unavailable"
+  }`;
 
-  let detailsBtn = document.createElement('a');
+  let detailsBtn = document.createElement("a");
   detailsBtn.className = "borrow-btn";
   detailsBtn.innerHTML = "Details";
-  
-  detailsBtn.addEventListener('click', function() {
-    createParamasForDetailsPage(id);
-});
 
+  detailsBtn.addEventListener("click", function () {
+    createParamasForDetailsPage(id);
+  });
 
   bookCard.appendChild(bookImg);
   bookCard.appendChild(bookTitle);
@@ -44,8 +49,7 @@ const renderBook = function(data, id) {
   bookCard.appendChild(detailsBtn);
 
   return bookCard;
-}
-
+};
 
 let booksList = [];
 
@@ -54,7 +58,7 @@ async function getDbCollection() {
     booksList = snapshot.docs.map(doc => (
       {
         id: doc.id,
-        book: doc.data().element
+        book: doc.data().element,
       }
     ));    
   });
@@ -62,18 +66,6 @@ async function getDbCollection() {
 
 // function is called when page loads, to fill the collection 1st page
 getDbCollection().then(() => getBooksPageList(start, itemsPerPage));
-
-
-// passing params for details page
-
-// const createParamasForDetailsPage = function(id) {
-//   let bookID = id;
-//   let params = new URLSearchParams();
-//   params.append('bookid', bookID);
-//   let url = 'bookDetails.html?' + params.toString();
-//   location.href = url;
-// };
-//------------------------------------------------
 
 
 function getBooksPageList(start, itemsNr) {
@@ -121,7 +113,3 @@ function switchPage(direction) {
   });
 
 
-
-  
-
-  

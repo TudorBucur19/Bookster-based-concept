@@ -20,6 +20,7 @@ const renderBookDetails = function(data) {
 
 
 // try to call bookslist array instead of database
+
 if (currentBookId) {
   const bookDetails = firebase
     .firestore()
