@@ -28,37 +28,59 @@ main {
     border-radius: 8px;
     box-shadow: 10px 10px 6px -6px #777;
 
+
     .question-comp {
         display: flex;
+        flex-direction: column;
         justify-content: space-between;
         margin-bottom: 1%;
 
-        h5 {
-            white-space: nowrap;
+        .question {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2%;
+
+            h5 {
+                white-space: nowrap;
+            }
+
+            .fa-color_down {
+                color: rgb(12, 233, 41);
+            }
+        } 
+        
+        p {
+            font-size: 0.8em;
         }
 
-        p {
-            margin: 0 1.5%;
-        }
-    
-        .fa-color {
-            color: rgb(12, 233, 41);
-        }
     }
 
     .answer-comp {
         display: flex;
+        flex-direction: column;
         justify-content: space-between;
-        margin: 1% 0;
         
+        .answer {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2%;
 
-        h5 {
-            white-space: nowrap;
+            h5 {
+                white-space: nowrap;
+            }
+
+            .fa-color_up {
+                color: red;
+            }
         }
 
         p {
-            margin: 0 1.5%;
             color: $header-bg;
-        }
+            font-size: 0.8em;
+        }        
     }
+}
+
+.hidden {
+    display: none;
 }

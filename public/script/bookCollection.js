@@ -9,6 +9,7 @@ const createParamasForDetailsPage = function(id) {
   params.append('bookid', bookID);
   let url = 'bookDetails.html?' + params.toString();
   location.href = url;
+  
 };
 
 
@@ -38,6 +39,7 @@ const renderBook = function (data, id) {
   let detailsBtn = document.createElement("a");
   detailsBtn.className = "borrow-btn";
   detailsBtn.innerHTML = "Details";
+  detailsBtn.href = "#"
 
   detailsBtn.addEventListener("click", function () {
     createParamasForDetailsPage(id);
@@ -69,6 +71,7 @@ getDbCollection().then(() => getBooksPageList(start, itemsPerPage));
 
 
 function getBooksPageList(start, itemsNr) {
+    location.hash = `#page=${currentPage}`;
     let pageList = booksList.slice(start, start + itemsNr);
     pageList.forEach(bookItem => booksCollection.appendChild(renderBook(bookItem.book, bookItem.id)))
 };
@@ -111,5 +114,4 @@ function switchPage(direction) {
   nextBtn.addEventListener('click', function(){
     switchPage("next")
   });
-
 

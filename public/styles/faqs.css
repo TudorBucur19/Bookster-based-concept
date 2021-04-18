@@ -52,40 +52,75 @@ main {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
   -webkit-box-pack: justify;
       -ms-flex-pack: justify;
           justify-content: space-between;
   margin-bottom: 1%;
 }
 
-.question-container .question-comp h5 {
-  white-space: nowrap;
-}
-
-.question-container .question-comp p {
-  margin: 0 1.5%;
-}
-
-.question-container .question-comp .fa-color {
-  color: #0ce929;
-}
-
-.question-container .answer-comp {
+.question-container .question-comp .question {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   -webkit-box-pack: justify;
       -ms-flex-pack: justify;
           justify-content: space-between;
-  margin: 1% 0;
+  margin-bottom: 2%;
 }
 
-.question-container .answer-comp h5 {
+.question-container .question-comp .question h5 {
   white-space: nowrap;
 }
 
+.question-container .question-comp .question .fa-color_down {
+  color: #0ce929;
+}
+
+.question-container .question-comp p {
+  font-size: 0.8em;
+}
+
+.question-container .answer-comp {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+}
+
+.question-container .answer-comp .answer {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  margin-bottom: 2%;
+}
+
+.question-container .answer-comp .answer h5 {
+  white-space: nowrap;
+}
+
+.question-container .answer-comp .answer .fa-color_up {
+  color: red;
+}
+
 .question-container .answer-comp p {
-  margin: 0 1.5%;
   color: #958ADA;
+  font-size: 0.8em;
+}
+
+.hidden {
+  display: none;
 }
 /*# sourceMappingURL=faqs.css.map */
