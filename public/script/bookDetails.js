@@ -1,3 +1,4 @@
+
 let params = new URLSearchParams(window.location.search);
 const currentBookId = params.get("bookid");
 
@@ -19,10 +20,9 @@ const renderBookDetails = function(data) {
 }
 
 
-// try to call bookslist array instead of database
 
 if (currentBookId) {
-  const bookDetails = firebase
+  firebase
     .firestore()
     .collection("BookCollection")
     .doc(currentBookId)
@@ -30,3 +30,4 @@ if (currentBookId) {
     .then((doc) => renderBookDetails(doc.data().element))
     .catch((err) => console.log(err));
 }
+

@@ -10,9 +10,11 @@ const displayedPageNr = document.querySelector(".displayed-pageNr");
 const createParamasForDetailsPage = function(id) {
   let bookID = id;
   let params = new URLSearchParams();
+  console.log(params);
   params.append('bookid', bookID);
   let url = 'bookDetails.html?' + params.toString();
   location.href = url;
+  
 };
 
 
@@ -46,6 +48,7 @@ const renderBook = function (data, id, nameCLassOfThePage) {
   let detailsBtn = document.createElement("a");
   detailsBtn.className = "borrow-btn";
   detailsBtn.innerHTML = "Details";
+  detailsBtn.href = "#"
 
   detailsBtn.addEventListener("click", function () {
     createParamasForDetailsPage(id);
@@ -115,9 +118,13 @@ function getBooksPageList() {
     }
     booksCollection.innerHTML = '';
     booksCollection.appendChild(bookCollectionAux);
+
     currentPage = 1;
     displayedPageNr.textContent = currentPage;
-};
+}
+
+
+
 
 
 //-------------------------------------------------
@@ -164,5 +171,4 @@ function switchPage() {
   searchBarInput.addEventListener('change', function () {
     getBooksPageList();
   });
-
 
