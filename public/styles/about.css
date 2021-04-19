@@ -213,6 +213,8 @@ h1 {
   height: 90%;
   line-height: 1.4;
   font-family: "Ubuntu";
+  text-align: justify;
+  padding: 6%;
 }
 
 
