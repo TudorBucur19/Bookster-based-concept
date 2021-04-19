@@ -41,7 +41,7 @@ header {
 }
 
 .nav-bar ul li {
-  margin-left: 35px;
+  margin-left: 2vw;
 }
 
 .nav-bar ul li:last-child a {
@@ -59,7 +59,7 @@ header {
   cursor: pointer;
   color: black;
   /* font-weight:600; */
-  margin-left: 20px;
+  margin-left: 10px;
 }
 
 .nav-bar a:hover {
@@ -109,6 +109,21 @@ header {
 /* .sign-out-btn{
   display: none !important;
 } */
+@media (min-width: 481px) and (max-width: 800px) {
+  .logo i {
+    font-size: 6vw;
+  }
+  .logo a {
+    font-size: 3vw;
+  }
+  .nav-bar ul li {
+    margin-left: 5px;
+  }
+  .nav-bar ul li a {
+    font-size: 3vw;
+  }
+}
+
 @media (max-width: 480px) {
   .logo {
     margin: 3% auto;
