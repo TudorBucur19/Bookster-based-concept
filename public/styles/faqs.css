@@ -82,7 +82,7 @@ main {
 
 .question-container .question-comp p {
   font-size: 0.8em;
-}
+} 
 
 .question-container .answer-comp {
   display: -webkit-box;
@@ -121,6 +121,6 @@ main {
 }
 
 .hidden {
-  display: none;
+  display: none !important;
 }
 /*# sourceMappingURL=faqs.css.map */
