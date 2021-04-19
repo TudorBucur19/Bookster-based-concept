@@ -30,7 +30,6 @@ function sliderScrollLeft() {
     scrollAmount = 0;
   }
 
-  console.log("Scroll Amount: ", scrollAmount);
 }
 
 function sliderScrollRight() {
@@ -41,7 +40,6 @@ function sliderScrollRight() {
       behavior: "smooth",
     });
   }
-  console.log("Scroll Amount: ", scrollAmount);
 }
 
 function addElementToCarousel(){
@@ -53,11 +51,24 @@ function addElementToCarousel(){
           }`;
           newImageForCarousel.setAttribute ( 'onerror','this.src ="./assets/missingCover.jpg"; ');
           newImageForCarousel.className = 'image-for-carousel';
+          newImageForCarousel.addEventListener("click", function () {
+            createParamasForDetailsPage(booksList[i].id);
+          });
           
           sliders.appendChild(newImageForCarousel);
     }
      scrollPerClick = 250 +imagePadding;
 }
+
+const createParamasForDetailsPage = function(id) {
+    let bookID = id;
+    let params = new URLSearchParams();
+    console.log(params);
+    params.append('bookid', bookID);
+    let url = 'bookDetails.html?' + params.toString();
+    location.href = url;
+    
+  };
 scrollToLeftCarouselButton.addEventListener('click', function(){
     console.log('stanga')
     sliderScrollLeft();
