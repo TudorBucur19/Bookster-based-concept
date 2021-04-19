@@ -1,6 +1,13 @@
 let params = new URLSearchParams(window.location.search);
 const currentBookId = params.get("bookid");
 
+let bookCover = document.querySelector(".book-cover");
+let bookTitle = document.querySelector(".book-title");
+let bookAuthor = document.querySelector(".book-author");
+let bookCategory = document.querySelector(".book-category");
+let bookPages = document.querySelector(".book-pages");
+let bookDescription = document.querySelector(".book-description");
+
 
 const renderBookDetails = function(data) {
     bookCover.setAttribute('src', `${data.thumbnailUrl ? data.thumbnailUrl : './assets/missingCover.jpg'}`); 
@@ -11,14 +18,8 @@ const renderBookDetails = function(data) {
     bookDescription.innerHTML = `${data.longDescription.slice(0, 660)}`;
 }
 
-let bookCover = document.querySelector(".book-cover");
-let bookTitle = document.querySelector(".book-title");
-let bookAuthor = document.querySelector(".book-author");
-let bookCategory = document.querySelector(".book-category");
-let bookPages = document.querySelector(".book-pages");
-let bookDescription = document.querySelector(".book-description");
 
-
+// try to call bookslist array instead of database
 
 if (currentBookId) {
   const bookDetails = firebase

@@ -78,6 +78,15 @@ main {
 
 .book-info .book-details .book-title {
   text-align: center;
+  font-size: 2em;
+}
+
+.book-info .book-details .book-author {
+  font-size: 1.3em;
+}
+
+.book-info .book-details .book-category {
+  font-size: 1em;
 }
 
 .book-info .book-details .book-description {
@@ -122,10 +131,17 @@ main {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   width: 85%;
 }
 
-.comments-container .book-comments {
+.book-comments {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -138,18 +154,47 @@ main {
   width: 80%;
 }
 
-.comments-container .book-comments h3 {
+.book-comments__title {
   margin-bottom: 3%;
 }
 
-.comments-container .book-comments .comment {
+.comment {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   margin-bottom: 3%;
 }
 
-@media (max-width: 480px) {
+.comment .comment-avatar {
+  max-width: 8%;
+}
+
+.comment .comment-avatar img {
+  width: 100%;
+}
+
+.comment .comment-text {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  margin-left: 2%;
+}
+
+.comment .comment-text .comment-author {
+  margin-bottom: 2%;
+  font-size: 1em;
+}
+
+.comment .comment-text .comment-author span {
+  font-weight: normal;
+  font-size: 0.8em;
+}
+
+@media (max-width: 480px), (max-width: 780px) {
   .book-info {
     display: -webkit-box;
     display: -ms-flexbox;

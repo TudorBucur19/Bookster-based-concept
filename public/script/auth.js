@@ -1,4 +1,5 @@
 const auth = firebase.auth();
+const db = firebase.firestore();
 
 const signedOut = document.querySelector(".signed-out");
 const signedIn = document.querySelector(".signed-in");
@@ -27,6 +28,15 @@ loginBtn.addEventListener("click", () => {
       firebase
         .auth()
         .createUserWithEmailAndPassword(emailInput.value, passInput.value)
+        .then((credentials) => {
+          let myBooks = db.collection("users").doc(credentials.user.uid);
+
+          myBooks.set({
+            myBooks: [],
+            borrowedBooks: [],
+            userAddress: {},
+          });
+        })
         .then(() => {
           firebase
             .auth()
@@ -72,13 +82,23 @@ loginBtn.addEventListener("click", () => {
   googleLogin.addEventListener("click", () => {
     auth
       .signInWithPopup(googleProvider)
-      .then(() => {
+      .then((credentials) => {
         googleLogin.style.display = "none";
         loginMessage.classList.remove("failed-login");
         loginMessage.classList.add("success-login");
         loginMessage.innerHTML = `<p>Successfully logged in !</p>`;
         loggedIn = true;
+        // set myBooks and borrowedBooks for the google logged in user only the first time he logs in , so i do not overwrite these fields each time a new book is added to them
+        if (credentials.additionalUserInfo.isNewUser === true) {
+          let myBooks = db.collection("users").doc(credentials.user.uid);
+          myBooks.set({
+            myBooks: [],
+            borrowedBooks: [],
+            userAddress: {},
+          });
+        }
       })
+
       .catch((err) => {
         loginMessage.classList.remove("success-login");
         loginMessage.classList.add("failed-login");
@@ -132,23 +152,70 @@ const borrowBtn = document.querySelector(".borrow-btn");
 const config = { childList: true };
 
 // create an observer instance
-var observer = new MutationObserver(function (mutations) {
+let observer = new MutationObserver(function (mutations) {
   mutations.forEach(function (mutation) {
     console.log(mutation);
     //checking to see if the element exists , because my observer's target is '.modal' , which is also the parrent of the login modal
     if (document.querySelector(".modal-borrow")) {
       borrowForm = document.querySelector(".modal-borrow").firstChild;
-      borrowForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        console.log("SUBMITED");
-        observer.disconnect();
-      });
+      borrowMessage = document.querySelector(".borrow-message");
+      borrowFirstName = document.querySelector(".firstname-borrow");
+      borrowLastName = document.querySelector(".lastname-borrow");
+      borrowPhoneNr = document.querySelector("#phone");
+      borrowAddress = document.querySelector(".street-address-borrow");
+      borrowCity = document.querySelector(".city-input-borrow");
+      borrowState = document.querySelector(".state-borrow");
+      borrowZip = document.querySelector(".zip-code-borrow");
+
+      if (borrowForm) {
+        borrowForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          auth.onAuthStateChanged((user) => {
+            if (user) {
+              let params = new URLSearchParams(window.location.search);
+              const currentBookId = params.get("bookid");
+
+              //add the book to the coresponding user when he rents a book
+              db.collection("users")
+                .doc(user.uid)
+                .update({
+                  borrowedBooks: firebase.firestore.FieldValue.arrayUnion(
+                    `${currentBookId}`
+                  ),
+                  userAddress: {
+                    firstname: borrowFirstName.value,
+                    lastname: borrowLastName.value,
+                    phone: borrowPhoneNr.value,
+                    address: borrowAddress.value,
+                    city: borrowCity.value,
+                    state: borrowState.value,
+                    zip: borrowZip.value,
+                  },
+                })
+                .catch((err) => console.log(err.message));
+              db.collection("BookCollection")
+                .doc(currentBookId)
+                .update({
+                  "element.borrowed": "true", //mark the book as borrowed in the db
+                })
+                .catch((err) => console.log(err.message));
+              getNowBtn.innerText = "Borrowed";
+              getNowBtn.style.backgroundColor = "green";
+              modalContainer.parentElement.style.display = "none";
+              observer.disconnect();
+            } else {
+              borrowMessage.innerText = "You need to be logged in first!";
+            }
+          });
+        });
+      }
     }
   });
 });
 
 // target node and config for the observer
 observer.observe(modalContainer, config);
+// observer.disconnect();
 
 // handle the links "Your info" and "Books dashboard" from profile page
 

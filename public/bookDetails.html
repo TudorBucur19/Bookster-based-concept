@@ -82,16 +82,16 @@
     <main>
       <article class="book-container">
         <div class="book-info">
-          <section class="book-img">
+          <figure class="book-img">
             <img class="book-cover" src="" alt="book cover" />
-          </section>
+          </figure>
 
           <section class="book-details">
-            <h3 class="book-title">Book Title</h3>
-            <h4 class="book-author">by: Book Author</h4>
-            <h5 class="book-category">Category</h5>
-            <h5 class="book-pages">Page Count: <span class="pages-span">200</span></h5>
-            <h5>Details:</h5>
+            <h1 class="book-title">Book Title</h1>
+            <h2 class="book-author">by: Book Author</h2>
+            <h3 class="book-category">Category</h3>
+            <h4 class="book-pages">Page Count: <span class="pages-span">200</span></h4>
+            <h4>Details:</h4>
             <p class="book-description">
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Reiciendis
               doloremque saepe non mollitia eos numquam est eum debitis quo
@@ -107,37 +107,60 @@
           </section>
 
         <section class="book-borrow">
-          <a href="#" class="getNowButton">Get Now!</a>
-          <a href="#"><i class="far fa-heart"></i> Wish List</a>
+          <a  class="getNowButton">Get Now!</a>
+          <a ><i class="far fa-heart"></i> Wish List</a>
         </section>
       </article>
 
      
-        <div class="comments-container">
-          <section class="book-comments">
-            <h3>Comments</h3>
+        <section class="comments-container">
+          <div class="book-comments">
+            <h2 class="book-comments__title">Comments</h2>
 
             <div class="comment">
-              <h5>Author Name</h5>
-              <p>
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-                Reprehenderit ratione quas optio eligendi? Vel optio ullam cum
-                error sed expedita minima perferendis quam corrupti molestias.
-              </p>
-              <span><b>2 days ago</b></span>
+              <figure class="comment-avatar">
+                <img src="./assets/commavatar.png" alt="user avatar">
+              </figure>
+              <div class="comment-text">
+                <h3 class="comment-author">Author Name <span>&ensp; 2 days ago</span></h3>                
+                <p>
+                  Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                  Reprehenderit ratione quas optio eligendi? Vel optio ullam cum
+                  error sed expedita minima perferendis quam corrupti molestias.
+                </p>
+              </div>              
             </div>
 
             <div class="comment">
-              <h5>Author Name</h5>
-              <p>
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-                Reprehenderit ratione quas optio eligendi? Vel optio ullam cum
-                error sed expedita minima perferendis quam corrupti molestias.
-              </p>
-              <span><b>2 days ago</b></span>
+              <figure class="comment-avatar">
+                <img src="./assets/commavatar.png" alt="user avatar">
+              </figure>
+              <div class="comment-text">
+                <h3 class="comment-author">Author Name <span>&ensp; 2 days ago</span></h3>                
+                <p>
+                  Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                  Reprehenderit ratione quas optio eligendi? Vel optio ullam cum
+                  error sed expedita minima perferendis quam corrupti molestias.
+                </p>
+              </div>              
             </div>
-          </section>
-        </div>
+
+            <div class="comment">
+              <figure class="comment-avatar">
+                <img src="./assets/commavatar.png" alt="user avatar">
+              </figure>
+              <div class="comment-text">
+                <h3 class="comment-author">Author Name <span>&ensp; 2 days ago</span></h3>                
+                <p>
+                  Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                  Reprehenderit ratione quas optio eligendi? Vel optio ullam cum
+                  error sed expedita minima perferendis quam corrupti molestias.
+                </p>
+              </div>              
+            </div>
+
+          </div>
+        </section>
      
       </article>
     </main>

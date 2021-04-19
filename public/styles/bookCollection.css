@@ -88,19 +88,28 @@ body {
   display: flex;
   -ms-flex-pack: distribute;
       justify-content: space-around;
-  width: 30%;
+  width: 20%;
   -ms-flex-item-align: center;
       align-self: center;
   margin: 3% 0;
 }
 
-.pagination-btns .displayed-page {
+.pagination-btns .displayed-pageNr {
   font-size: 2em;
 }
 
 .pagination-btns .prev-page:hover, .pagination-btns .next-page:hover {
   -webkit-transform: scale(1.2);
           transform: scale(1.2);
+}
+
+@media (min-width: 481px) and (max-width: 780px) {
+  .collection {
+    width: 95%;
+  }
+  .collection .collection-item {
+    width: 45%;
+  }
 }
 
 @media (max-width: 480px) {
