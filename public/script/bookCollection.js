@@ -118,11 +118,12 @@ function getBooksPageList() {
     }
     booksCollection.innerHTML = '';
     booksCollection.appendChild(bookCollectionAux);
-  };
-
     currentPage = 1;
     displayedPageNr.textContent = currentPage;
-}
+  };
+
+    
+
 
 
 

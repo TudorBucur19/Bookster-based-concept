@@ -3,22 +3,53 @@ header {
 }
 
 .menu {
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   background-color: #958ada;
   width: 94%;
   height: 65px;
   margin: 0 auto;
 }
 
-.nav-bar ul {
+.nav-bar {
+  height: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+}
+
+.nav-bar ul {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   padding: 0px;
   margin: 0px;
   list-style-type: none;
+}
+
+.nav-bar ul li {
+  margin-left: 35px;
+}
+
+.nav-bar ul li:last-child a {
+  border: white;
+  border-style: solid;
+  border-radius: 12px;
+  padding: 5px;
+  padding: 5px 8px;
 }
 
 .nav-bar a {
@@ -32,20 +63,9 @@ header {
 }
 
 .nav-bar a:hover {
-  transition-duration: 130ms;
+  -webkit-transition-duration: 130ms;
+          transition-duration: 130ms;
   color: white;
-}
-
-.nav-bar ul li {
-  margin-left: 35px;
-}
-
-.nav-bar ul li:last-child a {
-  border: rgb(255, 255, 255);
-  border-style: solid;
-  border-radius: 12px;
-  padding: 5px;
-  padding: 5px 8px;
 }
 
 .login-button {
@@ -54,9 +74,14 @@ header {
 
 .logo {
   height: 50px;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  align-items: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
 }
+
 .logo a {
   color: black;
   text-decoration: none;
@@ -72,7 +97,8 @@ header {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  box-shadow: 0 5px 15px 1px rgb(0 0 0 / 8%);
+  -webkit-box-shadow: 0 5px 15px 1px rgba(0, 0, 0, 0.08);
+          box-shadow: 0 5px 15px 1px rgba(0, 0, 0, 0.08);
 }
 
 .user-icon:hover {
@@ -83,3 +109,62 @@ header {
 /* .sign-out-btn{
   display: none !important;
 } */
+@media (max-width: 480px) {
+  .logo {
+    margin: 3% auto;
+  }
+  .menu {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    height: 50%;
+  }
+  .burger-menu {
+    height: 30px;
+    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+    -webkit-box-align: end;
+        -ms-flex-align: end;
+            align-items: flex-end;
+    margin-bottom: 2%;
+  }
+  .burger-menu .burger-line {
+    background: black;
+    width: 30px;
+    height: 20%;
+  }
+  .nav-bar {
+    width: 100%;
+  }
+  .nav-bar ul {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    text-align: center;
+    width: 100%;
+    margin: 0;
+  }
+  .nav-bar ul li {
+    width: 100%;
+    margin: 0;
+  }
+  .nav-bar ul li:hover {
+    background: #303030c0;
+    color: white;
+  }
+  .hidden {
+    display: none;
+  }
+}
+/*# sourceMappingURL=navBar.css.map */
