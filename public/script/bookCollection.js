@@ -41,7 +41,7 @@ const renderBook = function(data, id) {
 
 let booksList = [];
 
-function getBooksList(start, end) {
+ function getBooksList(start, end) {
   firebase.firestore().collection('BookCollection').get().then(snapshot => {
     booksList = snapshot.docs.map(doc => (
       {
