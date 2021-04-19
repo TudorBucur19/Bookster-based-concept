@@ -7,9 +7,10 @@ header {
   justify-content: space-between;
   align-items: center;
   background-color: #958ada;
-  width: 94%;
+  width: 100%;
   height: 65px;
   margin: 0 auto;
+  padding: 0 3%;
 }
 
 .nav-bar {
@@ -178,7 +179,7 @@ header {
     width: 100%;
   }
 
-  .hidden {
+  .hidden-nav {
     display: none;
   }
 }
