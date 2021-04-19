@@ -15,6 +15,10 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;1,700&display=swap"
       rel="stylesheet"
     />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300&display=swap"
+      rel="stylesheet"
+    />
     <title>Document</title>
     <!-- stylepages -->
     <link rel="stylesheet" href="styles/header.css" />
@@ -92,7 +96,7 @@
         <div class="user-data">
           <div class="user-data-info">
             <div class="user-avatar"></div>
-            <div class="user-name">Username:</div>
+            <div class="user-name"></div>
           </div>
           <div class="user-data-menu">
             <ul>
@@ -100,14 +104,21 @@
               <li class="books-dashboard-btn">Books dashboard</li>
             </ul>
           </div>
+          <button type="button" class="profile-sign-out">Sign out</button>
         </div>
         <div class="user-content">
           <div class="your-information">
             <p>info</p>
           </div>
           <div class="books-dashboard">
-            <p>books</p>
-            <button type="button" class="add-book-btn">Add book</button>
+            <p class="books-dashboard-title">Books Dashboard</p>
+            <div class="books-title-button-group">
+              <p class="my-own-books">My added books</p>
+              <button type="button" class="add-book-btn">Add book</button>
+            </div>
+            <div class="my-added-books-container"></div>
+            <p class="my-own-books">My borrowed books</p>
+            <div class="my-borrowed-books-container"></div>
           </div>
         </div>
       </div>
@@ -121,16 +132,6 @@
 
     <!-- footer parent exists because i needed a relative positioned parent for the footer container -->
 
-    <footer class="profile-footer">
-      <p>Copyright@baNaNa</p>
-
-      <div class="social-media-links">
-        <a href="#!"><i class="fab fa-facebook-square fa-2x fa-cog"></i></a>
-        <a href="#!"><i class="fab fa-instagram fa-2x fa-cog"></i></a>
-        <a href="#!"><i class="fab fa-linkedin fa-2x fa-cog"></i></a>
-      </div>
-    </footer>
-
     <!-- Footer -->
 
     <script src="script/modalLogin.js"></script>
@@ -138,5 +139,6 @@
     <script src="./script/auth.js"></script>
     <script src="./script//addBookModal.js"></script>
     <script src="./script/admin.js"></script>
+    <script src="./script/editMyBookModal.js"></script>
   </body>
 </html>
