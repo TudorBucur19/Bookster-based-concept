@@ -2,6 +2,9 @@
 
 const booksCollection = document.querySelector(".collection");
 const searchBarInput = document.querySelector('.search-bar input');
+const prevBtn = document.querySelector(".prev-page");
+const nextBtn = document.querySelector(".next-page");
+const displayedPageNr = document.querySelector(".displayed-pageNr");
 
 
 const createParamasForDetailsPage = function(id) {
@@ -112,7 +115,8 @@ function getBooksPageList() {
     }
     booksCollection.innerHTML = '';
     booksCollection.appendChild(bookCollectionAux);
-
+    currentPage = 1;
+    displayedPageNr.textContent = currentPage;
 };
 
 
@@ -122,13 +126,11 @@ function getBooksPageList() {
 
 let currentPage = 1;
 let itemsPerPage = 12;
-let start = currentPage - 1;
 
 
-const prevBtn = document.querySelector(".prev-page");
-const nextBtn = document.querySelector(".next-page");
-const displayedPageNr = document.querySelector(".displayed-pageNr");
-displayedPageNr.textContent = currentPage;
+
+
+
 
 
 function switchPage() {
