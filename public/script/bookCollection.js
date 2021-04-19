@@ -31,6 +31,7 @@ const renderBook = function (data, id, nameCLassOfThePage) {
   bookImg.src = `${
     data.thumbnailUrl ? data.thumbnailUrl : "./assets/missingcover.jpg"
   }`;
+  bookImg.setAttribute ( 'onerror','this.src ="./assets/missingCover.jpg"; ');
   bookImg.alt = "Book cover";
 
   let bookTitle = document.createElement("h6");
@@ -121,10 +122,6 @@ function getBooksPageList() {
     currentPage = 1;
     displayedPageNr.textContent = currentPage;
   };
-
-    
-
-
 
 
 
