@@ -81,3 +81,55 @@
 .your-information {
   display: none;
 }
+
+.my-added-books-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.my-books-item {
+  height: 35vh;
+  width: 20vh;
+  display: flex;
+  flex-direction: column;
+  margin-right: 10px;
+  background-color: #1e1e1e;
+  border-radius: 13px;
+}
+
+.my-books-status {
+  text-align: center;
+  height: 5%;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.my-books-cover {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 85%;
+  width: 100%;
+}
+
+.my-books-btn-group {
+  display: flex;
+  height: 10%;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.my-books-btn-group button {
+  background-color: #fde396;
+  border: none;
+  width: 35%;
+  color: #1e1e1e;
+  font-weight: bold;
+  border-radius: 12px;
+  outline: none;
+}
+
+.my-books-btn-group button:hover {
+  cursor: pointer;
+  background-color: #f8d058;
+}

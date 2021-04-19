@@ -41,6 +41,10 @@ const createAddBookModal = function () {
   bookAddSubmit.innerText = "Submit";
   bookAddSubmit.classList.add("add-book-submit");
 
+  let bookAddMessage = document.createElement("p");
+  bookAddMessage.classList.add("add-book-message");
+  bookAddMessage.style.display = "none";
+
   modal_content.appendChild(bookAddForm);
   bookAddForm.appendChild(bookTitleInput);
   bookAddForm.appendChild(bookISBNInput);
@@ -50,6 +54,7 @@ const createAddBookModal = function () {
   bookAddForm.appendChild(bookDescription);
   bookAddForm.appendChild(bookCategory);
   bookAddForm.appendChild(bookAddSubmit);
+  bookAddForm.appendChild(bookAddMessage);
 
   return modal_content;
 };

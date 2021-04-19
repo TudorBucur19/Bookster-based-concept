@@ -154,7 +154,6 @@ const config = { childList: true };
 // create an observer instance
 let observer = new MutationObserver(function (mutations) {
   mutations.forEach(function (mutation) {
-    console.log(mutation);
     //checking to see if the element exists , because my observer's target is '.modal' , which is also the parrent of the login modal
     if (document.querySelector(".modal-borrow")) {
       borrowForm = document.querySelector(".modal-borrow").firstChild;
@@ -209,6 +208,8 @@ let observer = new MutationObserver(function (mutations) {
           });
         });
       }
+    } else {
+      observer.disconnect();
     }
   });
 });
