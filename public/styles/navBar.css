@@ -74,6 +74,11 @@ header {
   box-shadow: 0 5px 15px 1px rgb(0 0 0 / 8%);
 }
 
+.user-name {
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
 .user-icon:hover {
   cursor: pointer;
   border: 2px solid #ffffff;

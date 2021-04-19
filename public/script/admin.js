@@ -14,6 +14,8 @@ let myUserData = {
   },
 };
 
+const userAvatar = document.querySelector(".user-avatar");
+
 addBookBtn.addEventListener("click", () => {
   const addBookForm = document.querySelector(".add-book-form");
   if (addBookForm) {
@@ -73,6 +75,7 @@ addBookBtn.addEventListener("click", () => {
 function getUserAddedBooks() {
   firebase.auth().onAuthStateChanged((user) => {
     if (user) {
+      userAvatar.style.backgroundImage = `url(${user.photoURL})`;
       db.collection("users")
         .doc(user.uid)
         .get()
@@ -143,12 +146,16 @@ const displayUserAddedBooks = (userID) => {
       ? `url(${el.book.thumbnailUrl})`
       : `url(./assets/missingCover.jpg)`;
 
+    bookItemCover.addEventListener("click", () => {
+      redirectToBookPage(i, bookItem);
+    });
+
     editBtn.addEventListener("click", () => {
       createModal(editMyBookModal(), "Edit book");
       updateBookInDB(editBtn);
     });
     deleteBtn.addEventListener("click", () => {
-      deleteBookFromDB(deleteBtn, userID);
+      deleteBookFromDB(deleteBtn, userID, bookItem);
     });
 
     myBooksContainer.appendChild(bookItem);
@@ -214,27 +221,134 @@ const updateBookInDB = (editBtn) => {
 };
 
 //delete book
-const deleteBookFromDB = (deleteBtn, userID) => {
+//the source parameter indicates if we should delete the button from myBooks or from borrowedBooks
+const deleteBookFromDB = (deleteBtn, userID, source) => {
   const deleteBtnIndex = deleteBtn.className.indexOf("btn") + 3; // get the index that represents the number of the delete button
   const deleteBtnId = deleteBtn.className.substring(deleteBtnIndex); //get the actual formated id number of the clicked delete button
 
-  db.collection("BookCollection")
-    .doc(myUserData.myBooks[deleteBtnId].id)
-    .delete()
-    .then(() => {
-      console.log("Book deleted from BookCollection!");
+  if (source.className === "my-books-item") {
+    db.collection("BookCollection")
+      .doc(myUserData.myBooks[deleteBtnId].id)
+      .delete()
+      .then(() => {
+        console.log("Book deleted from BookCollection!");
+      });
+    db.collection("users")
+      .doc(userID)
+      .update({
+        myBooks: firebase.firestore.FieldValue.arrayRemove(
+          `${myUserData.myBooks[deleteBtnId].id}`
+        ),
+      })
+      .then(() => {
+        location.reload();
+        console.log("Book deleted from users!");
+      });
+  } else if (source.className === "my-borrowed-item") {
+    db.collection("BookCollection")
+      .doc(myUserData.borrowedBooks[deleteBtnId].id)
+      .update({
+        "element.borrowed": false,
+      })
+      .then(() => {
+        console.log("Updated in BookCollection!");
+      });
+    db.collection("users")
+      .doc(userID)
+      .update({
+        borrowedBooks: firebase.firestore.FieldValue.arrayRemove(
+          `${myUserData.borrowedBooks[deleteBtnId].id}`
+        ),
+      })
+      .then(() => {
+        location.reload();
+        console.log("Book deleted from users!");
+      });
+  }
+};
+
+// get my borrowed books
+
+const getUserBorrowedBooks = () => {
+  firebase.auth().onAuthStateChanged((user) => {
+    if (user) {
+      db.collection("users")
+        .doc(user.uid)
+        .get()
+        .then((doc) => {
+          const booksID = doc.data().borrowedBooks; //array of borrowed books id
+          interogateBookCollectionBorrowed(booksID, user.uid);
+        })
+        .catch((err) => console.log(err));
+    } else {
+    }
+  });
+};
+
+async function interogateBookCollectionBorrowed(booksIdArray, userID) {
+  //up to 10 inputs for the where('',in,'') method
+  if (booksIdArray.length !== 0) {
+    await db
+      .collection("BookCollection")
+      .where(firebase.firestore.FieldPath.documentId(), "in", booksIdArray)
+      .get()
+      .then((snapshot) => {
+        myUserData["borrowedBooks"] = snapshot.docs.map((doc) => {
+          return {
+            book: doc.data().element,
+            id: doc.id,
+          };
+        });
+      })
+      .then(() => {
+        displayUserBorrowedBooks(userID);
+      });
+  }
+}
+
+const displayUserBorrowedBooks = (userID) => {
+  const myBorrowedContainer = document.querySelector(
+    ".my-borrowed-books-container"
+  );
+
+  myUserData.borrowedBooks.forEach((el, i) => {
+    const bookItem = document.createElement("div");
+    bookItem.classList.add("my-borrowed-item");
+
+    const bookItemCover = document.createElement("div");
+    bookItemCover.classList.add("my-borrowed-cover");
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.classList.add(`my-borrowed-delete-btn${i}`);
+    deleteBtn.innerText = "Delete";
+
+    bookItemCover.style.backgroundImage = el.book.thumbnailUrl
+      ? `url(${el.book.thumbnailUrl})`
+      : `url(./assets/missingCover.jpg)`;
+
+    bookItemCover.addEventListener("click", () => {
+      redirectToBookPage(i, bookItem);
     });
-  db.collection("users")
-    .doc(userID)
-    .update({
-      myBooks: firebase.firestore.FieldValue.arrayRemove(
-        `${myUserData.myBooks[deleteBtnId].id}`
-      ),
-    })
-    .then(() => {
-      location.reload();
-      console.log("Book deleted from users!");
+
+    deleteBtn.addEventListener("click", () => {
+      deleteBookFromDB(deleteBtn, userID, bookItem);
     });
+
+    myBorrowedContainer.appendChild(bookItem);
+    bookItem.appendChild(bookItemCover);
+    bookItem.appendChild(deleteBtn);
+  });
+};
+
+//bookItem is common to both My books and Borrowed books but the class is different and it is used to identy which
+//method to access from myUserData object
+const redirectToBookPage = (index, bookItem) => {
+  if (bookItem.className === "my-books-item") {
+    window.location.href = `http://127.0.0.1:5500/baNaNa/public/bookDetails.html?bookid=${myUserData.myBooks[index].id}`;
+  } else if (bookItem.className === "my-borrowed-item") {
+    window.location.href = `http://127.0.0.1:5500/baNaNa/public/bookDetails.html?bookid=${myUserData.borrowedBooks[index].id}`;
+  }
 };
 
 getUserAddedBooks();
+getUserBorrowedBooks();

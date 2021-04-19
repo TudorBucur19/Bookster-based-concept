@@ -216,7 +216,6 @@ let observer = new MutationObserver(function (mutations) {
 
 // target node and config for the observer
 observer.observe(modalContainer, config);
-// observer.disconnect();
 
 // handle the links "Your info" and "Books dashboard" from profile page
 
