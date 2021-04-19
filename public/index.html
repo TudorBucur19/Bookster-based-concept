@@ -15,14 +15,16 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;1,700&display=swap"
       rel="stylesheet"
     />
-    <title>Document</title>
+    <title>Bookster</title>
     <!-- stylepages -->
     <link rel="stylesheet" href="styles/header.css" />
     <link rel="stylesheet" href="styles/homepage.css" />
     <link rel="stylesheet" href="styles/navBar.css" />
+    <link rel="stylesheet" href="styles/carousel.css" />
     <link rel="stylesheet" href="styles/footer.css" />
     <link rel="stylesheet" href="styles/modal.css" />
     <link rel="stylesheet" href="styles/logInRegisterModal.css" />
+
     <!-- stylepages -->
     <link rel="preconnect" href="https://fonts.gstatic.com/%22%3E" />
     <link
@@ -63,11 +65,20 @@
 
     <header class="header">
       <div class="menu">
-        <div class="logo">
-          <i class="fas fa-atlas fa-3x"></i>
-          <a href="index.html">Bookster</a>
+        <div class="mobile-only">
+          <div class="logo">
+            <i class="fas fa-atlas fa-3x"></i>
+            <a href="index.html">Bookster</a>
+          </div>
+
+          <div class="burger-menu">
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+          </div>
         </div>
-        <nav class="nav-bar">
+
+        <nav class="nav-bar hidden">
           <ul>
             <li><a href="bookCollection.html">Books</a></li>
             <li><a href="aboutUs.html">About</a></li>
@@ -83,6 +94,7 @@
           </ul>
         </nav>
       </div>
+      
       <!-- end-menu -->
       <div class="bottom-side-header">
         <div class="header-title-button-container">
@@ -94,7 +106,7 @@
     </header>
     <!-- Header -->
 
-    <main>
+    <main class="main-container">
       <!-- Road to knowledge -->
 
       <h2 class="section-title">Road To knowledge</h2>
@@ -130,11 +142,23 @@
       <!-- Road to knowledge -->
 
       <!-- Carousel -->
+      <article class="carousel-article">
+        <h3>Best Books</h3>
+        <div class="carousel">
+          <div class = "carousel-box">
+
+          </div>
+          <a class="switch-left slider-button"><</a>
+          <a class="switch-right slider-button">></a>
+
+        </div>
+      </article>
 
       <!-- Carousel -->
 
       <!-- Events -->
       <h2 class="section-title">Events</h2>
+
       <article class="events">
         <div class="events-container">
           <section class="event-item">
@@ -149,7 +173,7 @@
               </p>
             </div>
           </section>
-
+         
           <section class="event-item">
             <div class="event-up-img"></div>
             <div class="event-title">
@@ -183,5 +207,8 @@
     <script src="script/modalOpenClose.js"></script>
     <script src="./script/auth.js"></script>
     <script src="./script/booksContent.js"></script>
+
+      <script src="./script/responsiveActions.js"></script>
+    <script src="./script/carousel.js"></script>
   </body>
 </html>

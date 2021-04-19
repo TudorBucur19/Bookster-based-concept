@@ -1,26 +1,37 @@
 // reading data from database and filling the books collection
 
 const booksCollection = document.querySelector(".collection");
+const searchBarInput = document.querySelector('.search-bar input');
+const prevBtn = document.querySelector(".prev-page");
+const nextBtn = document.querySelector(".next-page");
+const displayedPageNr = document.querySelector(".displayed-pageNr");
 
 
 const createParamasForDetailsPage = function(id) {
   let bookID = id;
   let params = new URLSearchParams();
+  console.log(params);
   params.append('bookid', bookID);
   let url = 'bookDetails.html?' + params.toString();
   location.href = url;
+  
 };
 
 
-const renderBook = function (data, id) {
+const renderBook = function (data, id, nameCLassOfThePage) {
   let bookCard = document.createElement("div");
   bookCard.className = "collection-item";
+  bookCard.classList.add('pageOfBooks' + nameCLassOfThePage);
+  if (nameCLassOfThePage !== 1) {
+    bookCard.classList.add('hidden');
+  }  
 
   let bookImg = document.createElement("img");
   bookImg.className = "item-img";
   bookImg.src = `${
     data.thumbnailUrl ? data.thumbnailUrl : "./assets/missingcover.jpg"
   }`;
+  bookImg.setAttribute ( 'onerror','this.src ="./assets/missingCover.jpg"; ');
   bookImg.alt = "Book cover";
 
   let bookTitle = document.createElement("h6");
@@ -38,6 +49,7 @@ const renderBook = function (data, id) {
   let detailsBtn = document.createElement("a");
   detailsBtn.className = "borrow-btn";
   detailsBtn.innerHTML = "Details";
+  detailsBtn.href = "#"
 
   detailsBtn.addEventListener("click", function () {
     createParamasForDetailsPage(id);
@@ -52,6 +64,7 @@ const renderBook = function (data, id) {
 };
 
 let booksList = [];
+let bookListFiltered;
 
 async function getDbCollection() {
   await firebase.firestore().collection('BookCollection').get().then(snapshot => {
@@ -65,13 +78,58 @@ async function getDbCollection() {
 };
 
 // function is called when page loads, to fill the collection 1st page
-getDbCollection().then(() => getBooksPageList(start, itemsPerPage));
+getDbCollection().then(() => getBooksPageList());
+
+function getBooksPageList() {
+  
+    
+    let bookCollectionAux = document.createElement('div');
+    bookCollectionAux.className = 'collection';
+    let pageClass = 1;
+    let keyWord = searchBarInput.value.toLowerCase();
+
+    if (keyWord !== '') {
+      bookListFiltered = booksList.filter((element) => {
+        let stringForMatchingKeyWord = (
+          element.book.authors +
+          ',' +
+          element.book.shortDescription +
+          ',' +
+          element.book.title +
+          ',' +
+          element.book.categories
+        ).toLowerCase();
+        if (stringForMatchingKeyWord.includes(keyWord)) return element;
+      });
+    } else {
+      bookListFiltered = booksList;
+    }
+
+    for (let i = 1; i < bookListFiltered.length + 1; i++) {
+      bookCollectionAux.appendChild(
+        renderBook(
+          bookListFiltered[i - 1].book,
+          bookListFiltered[i - 1].id,
+          pageClass
+        )
+      );
+      if (i % itemsPerPage === 0 && i != 0) {
+        pageClass++;
+      }
+    }
+    booksCollection.innerHTML = '';
+    booksCollection.appendChild(bookCollectionAux);
+    currentPage = 1;
+    displayedPageNr.textContent = currentPage;
+  };
 
 
-function getBooksPageList(start, itemsNr) {
-    let pageList = booksList.slice(start, start + itemsNr);
-    pageList.forEach(bookItem => booksCollection.appendChild(renderBook(bookItem.book, bookItem.id)))
-};
+
+// function getBooksPageList(start, itemsNr) {
+//     location.hash = `#page=${currentPage}`;
+//     let pageList = booksList.slice(start, start + itemsNr);
+//     pageList.forEach(bookItem => booksCollection.appendChild(renderBook(bookItem.book, bookItem.id)))
+// };
 
 
 //-------------------------------------------------
@@ -80,36 +138,42 @@ function getBooksPageList(start, itemsNr) {
 
 let currentPage = 1;
 let itemsPerPage = 12;
-let start = currentPage - 1;
 
 
-const prevBtn = document.querySelector(".prev-page");
-const nextBtn = document.querySelector(".next-page");
-const displayedPageNr = document.querySelector(".displayed-pageNr");
-displayedPageNr.textContent = currentPage;
 
 
-function switchPage(direction) {
-  if (direction === "next" && currentPage < Math.ceil(booksList.length / itemsPerPage)) {
-      currentPage++;
-      start += itemsPerPage;     
-  } else if (direction === "prev" && currentPage > 1) {
-      currentPage--;
-      start -= itemsPerPage;
-  }
-      displayedPageNr.textContent = currentPage;
-      booksCollection.innerHTML = "";
-      getBooksPageList(start, itemsPerPage);  
+
+
+
+function switchPage() {
+  displayedPageNr.textContent = currentPage;
+  document.querySelectorAll('.collection-item').forEach((element) => {
+    element.classList.toggle('hidden', true);
+   
+  });
+  document.querySelectorAll('.pageOfBooks' + currentPage).forEach((element) => {
+    
+    element.classList.toggle('hidden', false);
+  });
 }
 
 
 
   prevBtn.addEventListener('click', function(){
-    switchPage("prev")
+    if (currentPage > 1) {
+      currentPage--;
+      switchPage();
+    }
   });
   
   nextBtn.addEventListener('click', function(){
-    switchPage("next")
+    if (currentPage < Math.ceil(bookListFiltered.length / itemsPerPage)) {
+      currentPage++;
+  
+      switchPage();
+    }
   });
-
+  searchBarInput.addEventListener('change', function () {
+    getBooksPageList();
+  });
 
