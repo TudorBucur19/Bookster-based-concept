@@ -6,6 +6,7 @@ const booksCollection = document.querySelector(".collection");
 const createParamasForDetailsPage = function(id) {
   let bookID = id;
   let params = new URLSearchParams();
+  console.log(params);
   params.append('bookid', bookID);
   let url = 'bookDetails.html?' + params.toString();
   location.href = url;
@@ -71,6 +72,7 @@ getDbCollection().then(() => getBooksPageList(start, itemsPerPage));
 
 
 function getBooksPageList(start, itemsNr) {
+    console.log(location.hash);
     location.hash = `#page=${currentPage}`;
     let pageList = booksList.slice(start, start + itemsNr);
     pageList.forEach(bookItem => booksCollection.appendChild(renderBook(bookItem.book, bookItem.id)))
