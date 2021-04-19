@@ -86,6 +86,25 @@
   display: none;
 }
 
+.books-title-button-group {
+  display: flex;
+}
+
+.books-title-button-group button {
+  margin-left: 25px;
+  background-color: #2b2b2b;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  width: 10%;
+  border: none;
+  outline: none;
+}
+.books-title-button-group button:hover {
+  cursor: pointer;
+  background-color: #1b1b1b;
+}
+
 .my-added-books-container {
   display: flex;
   justify-content: flex-start;
@@ -101,6 +120,7 @@
   display: flex;
   flex-direction: column;
   margin-right: 10px;
+  margin-bottom: 10px;
   background-color: #1e1e1e;
   border-radius: 13px;
 }
@@ -166,6 +186,7 @@
   justify-content: center;
   align-items: center;
   margin-right: 10px;
+  margin-bottom: 10px;
   background-color: #1e1e1e;
   border-radius: 13px;
   border: 1px solid #bebebe;
@@ -198,6 +219,13 @@
   outline: none;
   height: 5%;
   text-align: center;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.my-borrowed-item button:hover {
+  cursor: pointer;
+  background-color: #f8d058;
 }
 
 .books-dashboard-title {
@@ -205,7 +233,8 @@
   font-weight: bold;
   text-align: center;
   font-family: "Montserrat", "Ubuntu";
-  margin-top: 10px;
+  margin-top: 35px;
+  margin-bottom: 45px;
 }
 
 .my-own-books {
@@ -216,6 +245,23 @@
 
 .user-data-menu {
   height: 65%;
+}
+
+.profile-sign-out {
+  height: 5%;
+  width: 55%;
+  margin: 0 auto;
+  margin-bottom: 10px;
+  background-color: #2b2b2b;
+  border: none;
+  border-radius: 5px;
+  color: White;
+  font-size: 0.9em;
+}
+
+.profile-sign-out:hover {
+  cursor: pointer;
+  background-color: #1b1b1b;
 }
 
 .user-data-menu ul {

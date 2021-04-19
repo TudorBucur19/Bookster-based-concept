@@ -84,6 +84,6 @@ header {
   border: 2px solid #ffffff;
 }
 
-/* .sign-out-btn{
-  display: none !important;
-} */
+.sign-out-btn {
+  display: none;
+}
