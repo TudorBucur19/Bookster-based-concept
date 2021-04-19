@@ -115,13 +115,14 @@ function getBooksPageList() {
     }
     booksCollection.innerHTML = '';
     booksCollection.appendChild(bookCollectionAux);
+  };
 
 
-function getBooksPageList(start, itemsNr) {
-    location.hash = `#page=${currentPage}`;
-    let pageList = booksList.slice(start, start + itemsNr);
-    pageList.forEach(bookItem => booksCollection.appendChild(renderBook(bookItem.book, bookItem.id)))
-};
+// function getBooksPageList(start, itemsNr) {
+//     location.hash = `#page=${currentPage}`;
+//     let pageList = booksList.slice(start, start + itemsNr);
+//     pageList.forEach(bookItem => booksCollection.appendChild(renderBook(bookItem.book, bookItem.id)))
+// };
 
 
 //-------------------------------------------------
