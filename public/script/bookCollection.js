@@ -7,9 +7,11 @@ const searchBarInput = document.querySelector('.search-bar input');
 const createParamasForDetailsPage = function(id) {
   let bookID = id;
   let params = new URLSearchParams();
+  console.log(params);
   params.append('bookid', bookID);
   let url = 'bookDetails.html?' + params.toString();
   location.href = url;
+  
 };
 
 
@@ -43,6 +45,7 @@ const renderBook = function (data, id, nameCLassOfThePage) {
   let detailsBtn = document.createElement("a");
   detailsBtn.className = "borrow-btn";
   detailsBtn.innerHTML = "Details";
+  detailsBtn.href = "#"
 
   detailsBtn.addEventListener("click", function () {
     createParamasForDetailsPage(id);
@@ -113,6 +116,11 @@ function getBooksPageList() {
     booksCollection.innerHTML = '';
     booksCollection.appendChild(bookCollectionAux);
 
+
+function getBooksPageList(start, itemsNr) {
+    location.hash = `#page=${currentPage}`;
+    let pageList = booksList.slice(start, start + itemsNr);
+    pageList.forEach(bookItem => booksCollection.appendChild(renderBook(bookItem.book, bookItem.id)))
 };
 
 
@@ -162,5 +170,4 @@ function switchPage() {
   searchBarInput.addEventListener('change', function () {
     getBooksPageList();
   });
-
 
