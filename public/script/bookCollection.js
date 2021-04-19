@@ -118,6 +118,7 @@ function getBooksPageList() {
     }
     booksCollection.innerHTML = '';
     booksCollection.appendChild(bookCollectionAux);
+  };
 
     currentPage = 1;
     displayedPageNr.textContent = currentPage;
@@ -125,6 +126,12 @@ function getBooksPageList() {
 
 
 
+
+// function getBooksPageList(start, itemsNr) {
+//     location.hash = `#page=${currentPage}`;
+//     let pageList = booksList.slice(start, start + itemsNr);
+//     pageList.forEach(bookItem => booksCollection.appendChild(renderBook(bookItem.book, bookItem.id)))
+// };
 
 
 //-------------------------------------------------
