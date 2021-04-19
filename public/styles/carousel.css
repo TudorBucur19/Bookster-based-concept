@@ -18,11 +18,7 @@
     height: 400px;
     width: 100%;
     position: relative;
-    overflow-y: visible;
-    
-    
-
-    
+    overflow-y: visible;    
 }
 
 .carousel .switch-left, .carousel .switch-right{
