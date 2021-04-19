@@ -107,11 +107,12 @@ header {
   .burger-menu {
     height: 30px;
     width: 100%;
+    align-self: center;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: flex-end;
-    margin-bottom: 2%;
+    margin-bottom: 3% auto;
   
     .burger-line {
       background: black;
@@ -125,13 +126,21 @@ header {
 
     ul {
       flex-direction: column;
-      text-align: center;
+      align-items: flex-end;
       width: 100%;
       margin: 0;
 
       li {
-        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+        width: 35%;
         margin: 0;
+        padding: 2%;
+        // border-bottom: 1px solid white;
+        
+        a {
+          width: 100%;
+        }
 
         &:hover {
           background:#303030c0;
@@ -139,6 +148,12 @@ header {
         }
       }
     }
+  }
+
+  .mobile-only {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
   }
 
   .hidden {

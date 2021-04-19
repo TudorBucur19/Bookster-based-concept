@@ -123,6 +123,8 @@ header {
   .burger-menu {
     height: 30px;
     width: 100%;
+    -ms-flex-item-align: center;
+        align-self: center;
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -136,7 +138,7 @@ header {
     -webkit-box-align: end;
         -ms-flex-align: end;
             align-items: flex-end;
-    margin-bottom: 2%;
+    margin-bottom: 3% auto;
   }
   .burger-menu .burger-line {
     background: black;
@@ -151,17 +153,38 @@ header {
     -webkit-box-direction: normal;
         -ms-flex-direction: column;
             flex-direction: column;
-    text-align: center;
+    -webkit-box-align: end;
+        -ms-flex-align: end;
+            align-items: flex-end;
     width: 100%;
     margin: 0;
   }
   .nav-bar ul li {
-    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: end;
+        -ms-flex-pack: end;
+            justify-content: flex-end;
+    width: 35%;
     margin: 0;
+    padding: 2%;
+  }
+  .nav-bar ul li a {
+    width: 100%;
   }
   .nav-bar ul li:hover {
     background: #303030c0;
     color: white;
+  }
+  .mobile-only {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+    width: 100%;
   }
   .hidden {
     display: none;

@@ -85,7 +85,7 @@
       -ms-flex-align: center;
           align-items: center;
   background: #f3f3f3;
-  height: 50vh;
+  min-height: 50vh;
   width: 100%;
 }
 
@@ -148,13 +148,13 @@
   background-image: url("../assets/past_event_cover.jpg");
   background-size: cover;
   background-position: center;
-  height: 80%;
+  height: 20vh;
 }
 
 .event-up-img {
   background-image: url("../assets/up_event_cover.jpg");
   background-size: cover;
-  height: 80%;
+  height: 20vh;
   justify-self: flex-end;
 }
 
@@ -192,6 +192,7 @@
     -webkit-box-direction: normal;
         -ms-flex-direction: column;
             flex-direction: column;
+    height: 100%;
   }
   .event-item {
     width: 90%;
