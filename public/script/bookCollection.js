@@ -123,10 +123,6 @@ function getBooksPageList() {
     displayedPageNr.textContent = currentPage;
   };
 
-   
-
-
-
 
 
 // function getBooksPageList(start, itemsNr) {
