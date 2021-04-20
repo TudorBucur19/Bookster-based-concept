@@ -135,7 +135,7 @@ window.addEventListener("load", () => {
       signedOut.hidden = false;
       signedIn.hidden = true;
       document.querySelector(".login-button").style.display = "inline-block";
-      if (window.location.pathname === "/baNaNa/public/profile.html") {
+      if (window.location.pathname === "public/profile.html") {
         document.querySelector(".profile-content").style.display = "none";
         document.querySelector(".restricted-content").style.display =
           "inline-block";
@@ -238,5 +238,5 @@ if (booksDashboardBtn) {
 }
 
 userIcon.addEventListener("click", () => {
-  window.location.replace("http://127.0.0.1:5500/baNaNa/public/profile.html");
+  window.location.href = "profile.html";
 });
