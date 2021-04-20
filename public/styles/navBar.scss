@@ -51,10 +51,8 @@ header {
       transition-duration: 130ms;
       color: white;
     }
-  } 
+  }
 }
-
-
 
 .login-button {
   display: none;
@@ -88,12 +86,11 @@ header {
   }
 }
 
-
-.sign-out-btn{
-  display: none !important;
+.sign-out-btn {
+  display: none;
 }
 
-@media (min-width: 481px) and (max-width: 800px){
+@media (min-width: 481px) and (max-width: 800px) {
   .logo {
     i {
       font-size: 6vw;
@@ -105,7 +102,7 @@ header {
   }
 
   .nav-bar {
-    ul{
+    ul {
       li {
         margin-left: 5px;
 
@@ -118,7 +115,6 @@ header {
 }
 
 @media (max-width: 480px) {
-
   .logo {
     margin: 3% auto;
   }
@@ -137,14 +133,14 @@ header {
     justify-content: space-between;
     align-items: flex-end;
     margin-bottom: 3% auto;
-  
+
     .burger-line {
       background: black;
       width: 30px;
       height: 20%;
     }
   }
-  
+
   .nav-bar {
     width: 100%;
 
@@ -161,14 +157,14 @@ header {
         margin: 0;
         padding: 2%;
         // border-bottom: 1px solid white;
-        
+
         a {
           width: 100%;
         }
 
         &:hover {
-          background:#303030c0;
-          color: white;         
+          background: #303030c0;
+          color: white;
         }
       }
     }
@@ -184,6 +180,3 @@ header {
     display: none;
   }
 }
-
-
-

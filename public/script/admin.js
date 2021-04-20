@@ -80,8 +80,10 @@ function getUserAddedBooks() {
         .doc(user.uid)
         .get()
         .then((doc) => {
-          const booksID = doc.data().myBooks; //array of books id
-          interogateBookCollection(booksID, user.uid);
+          if (doc.data().myBooks) {
+            const booksID = doc.data().myBooks; //array of books id
+            interogateBookCollection(booksID, user.uid);
+          }
         })
         .catch((err) => console.log(err));
     } else {
@@ -276,8 +278,10 @@ const getUserBorrowedBooks = () => {
         .doc(user.uid)
         .get()
         .then((doc) => {
-          const booksID = doc.data().borrowedBooks; //array of borrowed books id
-          interogateBookCollectionBorrowed(booksID, user.uid);
+          if (doc.data().borrowedBooks) {
+            const booksID = doc.data().borrowedBooks; //array of borrowed books id
+            interogateBookCollectionBorrowed(booksID, user.uid);
+          }
         })
         .catch((err) => console.log(err));
     } else {
@@ -344,9 +348,9 @@ const displayUserBorrowedBooks = (userID) => {
 //method to access from myUserData object
 const redirectToBookPage = (index, bookItem) => {
   if (bookItem.className === "my-books-item") {
-    window.location.href = `http://127.0.0.1:5500/baNaNa/public/bookDetails.html?bookid=${myUserData.myBooks[index].id}`;
+    window.location.href = `bookDetails.html?bookid=${myUserData.myBooks[index].id}`;
   } else if (bookItem.className === "my-borrowed-item") {
-    window.location.href = `http://127.0.0.1:5500/baNaNa/public/bookDetails.html?bookid=${myUserData.borrowedBooks[index].id}`;
+    window.location.href = `bookDetails.html?bookid=${myUserData.borrowedBooks[index].id}`;
   }
 };
 
