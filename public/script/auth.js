@@ -238,5 +238,5 @@ if (booksDashboardBtn) {
 }
 
 userIcon.addEventListener("click", () => {
-  window.location.replace("http://127.0.0.1:5500/baNaNa/public/profile.html");
+  window.location.href = "profile.html";
 });

@@ -247,6 +247,10 @@
   height: 65%;
 }
 
+.user-name {
+  font-weight: bold;
+}
+
 .profile-sign-out {
   height: 5%;
   width: 55%;
