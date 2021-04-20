@@ -48,8 +48,8 @@ createComment.addEventListener('click', function() {
 } );
 
 
-function getLoggedUserDetails() {
-  firebase.auth().onAuthStateChanged((user) => {
+
+firebase.auth().onAuthStateChanged((user) => {
         if (user) {
           console.log(user);
           loggedInAvatar.src = user.photoURL;
@@ -57,10 +57,10 @@ function getLoggedUserDetails() {
           userDisplayName = user.displayName;
           userAvatar = user.photoURL;
         }
-  })
-};
+})
 
-getLoggedUserDetails();
+
+//getLoggedUserDetails();
 
 
 function addComment() {  
@@ -77,9 +77,10 @@ function addComment() {
           content: commentContent.value
         }
       )
+      .then(() => location.reload())
       .catch((error) => {
         console.error("Item loading failed: ", error);
-      });  
+      }); 
 };
 
 let commentsList = [];
@@ -95,44 +96,71 @@ async function getDbCommentsList() {
   });
 };
 
-getDbCommentsList().then(() => displayComments())
+
+function renderComment(data, id) {
+
+    let commentCard = document.createElement('div');
+    commentCard.className = "comment";
+
+    let avatar = document.createElement('figure');
+    avatar.className = "comment-avatar";
+
+    let avatarImg = document.createElement('img');
+    avatarImg.src = `${data.ownerAvatar}`;
+
+    let commentBody = document.createElement('div');
+    commentBody.className = "comment-content";
+    
+    let commentOwner = document.createElement('h3');
+    commentOwner.className = "comment-author";
+    commentOwner.innerHTML = `${data.ownerName}`;
+
+    let commentText = document.createElement('p');
+    commentText.className = "comment-text";
+    commentText.innerHTML = `${data.content}`;
+
+    let removeComm = document.createElement('button');
+    removeComm.className = "remove-comment";
+    removeComm.textContent = "Remove";
+    removeComm.addEventListener('click', function() {
+      removeComment(id);
+  })
 
 
-function renderComment(data) {
-
-  let commentCard = document.createElement('div');
-  commentCard.className = "comment";
-
-  let avatar = document.createElement('figure');
-  avatar.className = "comment-avatar";
-
-  let avatarImg = document.createElement('img');
-  avatarImg.src = `${data.ownerAvatar}`;
-
-  let commentBody = document.createElement('div');
-  commentBody.className = "comment-content";
-  
-  let commentOwner = document.createElement('h3');
-  commentOwner.className = "comment-author";
-  commentOwner.innerHTML = `${data.ownerName}`;
-
-  let commentText = document.createElement('p');
-  commentText.className = "comment-text";
-  commentText.innerHTML = `${data.content}`;
-
-  commentCard.appendChild(avatar);
-  commentCard.appendChild(commentBody);
-  avatar.appendChild(avatarImg);
-  commentBody.appendChild(commentOwner);
-  commentBody.appendChild(commentText);
+    commentCard.appendChild(avatar);
+    commentCard.appendChild(commentBody);
+    avatar.appendChild(avatarImg);
+    commentBody.appendChild(commentOwner);
+    commentBody.appendChild(commentText);
+    commentBody.appendChild(removeComm);
 
   return commentCard;
-}
+};
+
 
 function displayComments() {
   let comments = commentsList.filter(item => item.comment.bookRelatedID === currentBookId);
-  comments.forEach(element => commentsSection.appendChild(renderComment(element.comment)));
-}
+  comments.forEach(element => commentsSection.appendChild(renderComment(element.comment, element.id)));
+};
+
+// Remove comment
+
+function removeComment(id) {
+  if (commentsList.find(comm => comm.id === id).comment.ownerID === userID) {
+  firebase.firestore().collection('BookComments')
+  .doc(id)
+  .delete()
+  .then(() => {
+    location.reload();
+  })
+  .catch(error => console.error("Error removing comment", error));
+  } else {
+    alert('You are not authorized to remove this coment!');
+  }
+};
+
+
+getDbCommentsList().then(() => displayComments());
 
 
 
