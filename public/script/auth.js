@@ -231,7 +231,7 @@ const booksDashboardBtn = document.querySelector(".books-dashboard-btn");
 
 if (yourInformationBtn) {
   yourInformationBtn.addEventListener("click", () => {
-    yourInformation.style.display = "inline-block";
+    yourInformation.style.display = "block";
     booksDashboard.style.display = "none";
   });
 }
