@@ -238,7 +238,7 @@ if (yourInformationBtn) {
 if (booksDashboardBtn) {
   booksDashboardBtn.addEventListener("click", () => {
     yourInformation.style.display = "none";
-    booksDashboard.style.display = "inline-block";
+    booksDashboard.style.display = "block";
   });
 }
 
