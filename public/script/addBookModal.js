@@ -58,7 +58,7 @@ const createAddBookModal = function () {
 
   return modal_content;
 };
-console.log(addBookBtn);
+
 addBookBtn.addEventListener("click", () => {
   createModal(createAddBookModal(), "Add a book");
 });
