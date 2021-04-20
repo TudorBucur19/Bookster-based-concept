@@ -79,8 +79,9 @@ main {
             font-size: 0.8em;
         }        
     }
+    
+    .hidden-answer {
+        display: none;
+    }
 }
 
-.hidden {
-    display: none;
-}
