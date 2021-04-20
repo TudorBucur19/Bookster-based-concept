@@ -4,7 +4,6 @@
   box-sizing: border-box;
 }
 
-
 .header {
   margin-bottom: 150px;
 }
@@ -148,7 +147,6 @@ h1 {
 .testimonials-bookster {
   margin-top: 250px;
   height: 550px;
-  margin-bottom: 100px;
 }
 
 .testimonials-bookster h2 {
@@ -217,7 +215,6 @@ h1 {
   text-align: justify;
   padding: 6%;
 }
-
 
 @media (max-width: 480px) {
   .bottom-side-header {
