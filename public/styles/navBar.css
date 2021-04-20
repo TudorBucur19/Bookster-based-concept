@@ -102,10 +102,16 @@ header {
           box-shadow: 0 5px 15px 1px rgba(0, 0, 0, 0.08);
 }
 
+.user-name {
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
 .user-icon:hover {
   cursor: pointer;
   border: 2px solid #ffffff;
 }
+
 
 /* .sign-out-btn{
   display: none !important;
@@ -123,6 +129,9 @@ header {
   .nav-bar ul li a {
     font-size: 3vw;
   }
+
+.sign-out-btn {
+  display: none;
 }
 
 @media (max-width: 480px) {
