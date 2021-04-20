@@ -13,9 +13,10 @@ header {
       -ms-flex-align: center;
           align-items: center;
   background-color: #958ada;
-  width: 94%;
+  width: 100%;
   height: 65px;
   margin: 0 auto;
+  padding: 0 3%;
 }
 
 .nav-bar {
@@ -41,7 +42,7 @@ header {
 }
 
 .nav-bar ul li {
-  margin-left: 35px;
+  margin-left: 2vw;
 }
 
 .nav-bar ul li:last-child a {
@@ -59,7 +60,7 @@ header {
   cursor: pointer;
   color: black;
   /* font-weight:600; */
-  margin-left: 20px;
+  margin-left: 10px;
 }
 
 .nav-bar a:hover {
@@ -110,6 +111,24 @@ header {
   cursor: pointer;
   border: 2px solid #ffffff;
 }
+
+
+/* .sign-out-btn{
+  display: none !important;
+} */
+@media (min-width: 481px) and (max-width: 800px) {
+  .logo i {
+    font-size: 6vw;
+  }
+  .logo a {
+    font-size: 3vw;
+  }
+  .nav-bar ul li {
+    margin-left: 5px;
+  }
+  .nav-bar ul li a {
+    font-size: 3vw;
+  }
 
 .sign-out-btn {
   display: none;
@@ -192,7 +211,7 @@ header {
             justify-content: space-between;
     width: 100%;
   }
-  .hidden {
+  .hidden-nav {
     display: none;
   }
 }

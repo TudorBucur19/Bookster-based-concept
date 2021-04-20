@@ -213,4 +213,13 @@ h1 {
   height: 90%;
   line-height: 1.4;
   font-family: "Ubuntu";
+  text-align: justify;
+  padding: 6%;
+}
+
+
+@media (max-width: 480px) {
+  .bottom-side-header {
+    display: none;
+  }
 }

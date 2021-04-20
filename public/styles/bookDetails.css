@@ -195,6 +195,10 @@ main {
 }
 
 @media (max-width: 480px), (max-width: 780px) {
+  .menu {
+    width: 100%;
+    padding: 0 3%;
+  }
   .book-info {
     display: -webkit-box;
     display: -ms-flexbox;

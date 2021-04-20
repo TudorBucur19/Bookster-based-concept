@@ -54,11 +54,20 @@
     <!-- Header -->
     <header class="header">
       <div class="menu">
-        <div class="logo">
-          <i class="fas fa-atlas fa-3x"></i>
-          <a href="index.html">Bookster</a>
+        <div class="mobile-only">
+          <div class="logo">
+            <i class="fas fa-atlas fa-3x"></i>
+            <a href="index.html">Bookster</a>
+          </div>
+
+          <div class="burger-menu">
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+          </div>
         </div>
-        <nav class="nav-bar">
+
+        <nav class="nav-bar hidden-nav">
           <ul>
             <li><a href="bookCollection.html">Books</a></li>
             <li><a href="aboutUs.html">About</a></li>
@@ -136,5 +145,6 @@
     <script src="script/modalLogin.js"></script>
     <script src="script/modalOpenClose.js"></script>
     <script src="./script/auth.js"></script>
+    <script src="script/responsiveActions.js"></script>
   </body>
 </html>

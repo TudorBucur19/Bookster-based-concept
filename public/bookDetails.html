@@ -24,6 +24,7 @@
  </head>
     <link rel="stylesheet" href="./styles/homepage.css" />
     <link rel="stylesheet" href="styles/navBar.css" />
+    <link rel="stylesheet" href="styles/header.css">
     <link rel="stylesheet" href="styles/footer.css" />
     <link rel="stylesheet" href="./styles/bookDetails.css" />
     <link rel="stylesheet" href="styles/modal.css" />
@@ -54,28 +55,36 @@
     <title>Book Details</title>
   </head>
   <body>
-    <header>
-      <div class="menu">
+    <div class="menu">
+      <div class="mobile-only">
         <div class="logo">
           <i class="fas fa-atlas fa-3x"></i>
           <a href="index.html">Bookster</a>
         </div>
-        <nav class="nav-bar">
-          <ul>
-            <li><a href="bookCollection.html">Books</a></li>
-            <li><a href="aboutUs.html">About</a></li>
-            <li><a href="faqs.html">FAQs</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li class="signed-in" hidden="true">
-              <div class="user-icon"></div>
-              <button class="sign-out-btn">Sign out</button>
-            </li>
-            <li class="signed-out">
-              <a class="login-button">Login</a>
-            </li>
-          </ul>
-        </nav>
+
+        <div class="burger-menu">
+          <div class="burger-line"></div>
+          <div class="burger-line"></div>
+          <div class="burger-line"></div>
+        </div>
       </div>
+
+      <nav class="nav-bar hidden-nav">
+        <ul>
+          <li><a href="bookCollection.html">Books</a></li>
+          <li><a href="aboutUs.html">About</a></li>
+          <li><a href="faqs.html">FAQs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="signed-in" hidden="true">
+            <div class="user-icon"></div>
+            <button class="sign-out-btn">Sign out</button>
+          </li>
+          <li class="signed-out">
+            <a class="login-button">Login</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
       <!-- end-menu -->
     </header>
 
@@ -178,6 +187,7 @@
     <script src="./script/borrowBookModalFormular.js"></script>
     <script src="./script/modalOpenClose.js"></script>
     <script src="./script/auth.js"></script>
+    <script src="./script/responsiveActions.js"></script>
   </body>
   
   
