@@ -80,8 +80,10 @@ function getUserAddedBooks() {
         .doc(user.uid)
         .get()
         .then((doc) => {
-          const booksID = doc.data().myBooks; //array of books id
-          interogateBookCollection(booksID, user.uid);
+          if (doc.data().myBooks) {
+            const booksID = doc.data().myBooks; //array of books id
+            interogateBookCollection(booksID, user.uid);
+          }
         })
         .catch((err) => console.log(err));
     } else {
@@ -276,8 +278,10 @@ const getUserBorrowedBooks = () => {
         .doc(user.uid)
         .get()
         .then((doc) => {
-          const booksID = doc.data().borrowedBooks; //array of borrowed books id
-          interogateBookCollectionBorrowed(booksID, user.uid);
+          if (doc.data().borrowedBooks) {
+            const booksID = doc.data().borrowedBooks; //array of borrowed books id
+            interogateBookCollectionBorrowed(booksID, user.uid);
+          }
         })
         .catch((err) => console.log(err));
     } else {
