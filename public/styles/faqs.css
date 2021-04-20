@@ -120,7 +120,7 @@ main {
   font-size: 0.8em;
 }
 
-.hidden {
+.question-container .hidden-answer {
   display: none;
 }
 /*# sourceMappingURL=faqs.css.map */
