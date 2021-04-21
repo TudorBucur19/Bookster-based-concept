@@ -200,6 +200,15 @@ let observer = new MutationObserver(function (mutations) {
                     zip: borrowZip.value,
                   },
                 })
+                // remove borrowed bok from wishlist
+              db.collection("users")
+                .doc(user.uid)
+                .update({
+                  userWishList: firebase.firestore.FieldValue.arrayRemove(
+                    `${currentBookId}`
+                  )
+                })
+                //----------------------------------
                 .catch((err) => console.log(err.message));
               db.collection("BookCollection")
                 .doc(currentBookId)

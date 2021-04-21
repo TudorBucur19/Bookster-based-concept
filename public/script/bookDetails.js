@@ -43,7 +43,8 @@ wishBtn.addEventListener('click', function() {
       .doc(user.uid)
       .update({
         userWishList: firebase.firestore.FieldValue.arrayUnion(currentBookId)
-      })
+      });
+      wishBtn.style.backgroundColor = "green";
     }
   });
 })
@@ -63,7 +64,6 @@ const commentsForm = document.querySelector(".comments-form_container");
 
 firebase.auth().onAuthStateChanged((user) => {
         if (user) {
-          console.log(user);
           loggedInAvatar.src = user.photoURL;
           userID = user.uid;
           userDisplayName = user.displayName;
