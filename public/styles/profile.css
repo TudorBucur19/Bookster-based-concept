@@ -39,7 +39,7 @@
 }
 
 .profile-main {
-  height: 900px;
+  height: 93vh;
 }
 
 .profile-content {
@@ -54,6 +54,7 @@
   flex-direction: column;
   background-color: #f3f3f3;
   border-right: 2px solid #aaaaaa;
+  
 }
 
 .user-data-info {
@@ -245,6 +246,10 @@
 
 .user-data-menu {
   height: 65%;
+}
+
+.user-name {
+  font-weight: bold;
 }
 
 .profile-sign-out {

@@ -1,3 +1,4 @@
+
 let openAnswer = document.querySelectorAll('.fa-arrow-down');
 let closeAnswer = document.querySelectorAll('.fa-arrow-up');
 

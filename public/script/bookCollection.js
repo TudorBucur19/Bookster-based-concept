@@ -100,7 +100,10 @@ function getBooksPageList() {
         if (stringForMatchingKeyWord.includes(keyWord)) return element;
       });
     } else {
-      bookListFiltered = booksList;
+      bookListFiltered = booksList.filter(element=>{
+        if(element.book.borrowed === false)
+          return element;
+      })
     }
 
     for (let i = 1; i < bookListFiltered.length + 1; i++) {

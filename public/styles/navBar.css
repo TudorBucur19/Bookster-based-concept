@@ -108,7 +108,7 @@ header {
 }
 
 .sign-out-btn {
-  display: none !important;
+  display: none;
 }
 
 @media (min-width: 481px) and (max-width: 800px) {
