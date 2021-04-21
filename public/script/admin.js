@@ -1,5 +1,6 @@
 //addBookBtn is firstly grabbed in addBookModal.js
 
+
 let myUserData = {
   myBooks: [],
   borrowedBooks: [],
@@ -16,6 +17,7 @@ let myUserData = {
 };
 
 const userAvatar = document.querySelector(".user-avatar");
+
 
 addBookBtn.addEventListener("click", () => {
   const addBookForm = document.querySelector(".add-book-form");
@@ -507,6 +509,38 @@ const displayUserWishlist = (userID) => {
   });
 };
 //----------------------------------------
+userAvatar.addEventListener('click', ()=>{
+  createModal(changeProfilePictureModal(), "Change Profile Picture");
+  const changeProfilePictureForm = document.querySelector(".change-profile-picture-form");
+  const changeProfilePictureThumbnailUrl = document.querySelector('.change-profile-picture-thumbnail-url');
+  let fileToUploadForProfileImage = {};
+  const uploadProfilePictureInput = document.querySelector('.upload-profile-picture-input').addEventListener('change', function(e){fileToUploadForProfileImage= e.target.files[0]})
+
+  
+
+  changeProfilePictureForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    let user = firebase.auth().currentUser;
+    
+    
+    let storageRef = firebase.storage().ref('users/' +user.uid + '/profile.jpg' ).put(fileToUploadForProfileImage).then((snapshot)=>{
+
+      firebase.storage().ref('users/' +user.uid + '/profile.jpg').getDownloadURL().then(imgUrl=>{
+        user.updateProfile({ photoURL: imgUrl });
+        location.reload();
+        
+      }).catch((error) => {console.log(error)});
+
+    }).catch((error)=>{
+      console.log(error);
+    })
+
+  })
+})
+
+     
+
+
 
 
 getUserAddress();
