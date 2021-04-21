@@ -356,8 +356,10 @@ const redirectToBookPage = (index, bookItem) => {
 
 const profileSignOut = document.querySelector(".profile-sign-out");
 profileSignOut.addEventListener("click", () => {
-  auth.signOut();
-  location.reload();
+   auth.signOut(); ;
+  window.location.href = 'index.html';
+  
+  
 });
 
 getUserAddedBooks();
