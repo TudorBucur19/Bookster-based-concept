@@ -42,7 +42,7 @@ loginBtn.addEventListener("click", () => {
             .auth()
             .currentUser.updateProfile({
               displayName: `${usernameInput.value}`,
-              photoURL: "https://i.imgur.com/Oiwv0zA.png",
+              photoURL: "https://p.kindpng.com/picc/s/78-786207_user-avatar-png-user-avatar-icon-png-transparent.png",
             })
             .then(() => {
               loggedIn = true;
