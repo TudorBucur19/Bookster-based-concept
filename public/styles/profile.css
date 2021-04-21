@@ -293,3 +293,68 @@
   background-color: #1b1b1b;
   cursor: pointer;
 }
+
+/* wishlist styling */
+
+.my-wishlist {
+  display: none;
+}
+
+.my-wishlist-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-left: 55px;
+  margin-top: 25px;
+}
+
+.my-wishlist-item {
+  height: 35vh;
+  width: 20vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  background-color: #1e1e1e;
+  border-radius: 13px;
+  border: 1px solid #bebebe;
+}
+
+.my-wishlist-cover {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 95%;
+  width: 100%;
+  border-top-right-radius: 13px;
+  border-top-left-radius: 13px;
+  transition: all 0.2s ease-in-out;
+}
+
+.my-wishlist-cover:hover {
+  transform: translateY(-20px) scale(1.1);
+  border: 1px solid #bebebe;
+  cursor: pointer;
+}
+
+.my-wishlist-item button {
+  background-color: #fde396;
+  border: none;
+  width: 35%;
+  color: #1e1e1e;
+  font-weight: bold;
+  border-radius: 12px;
+  outline: none;
+  height: 5%;
+  text-align: center;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.my-wishlist-item button:hover {
+  cursor: pointer;
+  background-color: #f8d058;
+}

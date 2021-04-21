@@ -230,17 +230,30 @@ const yourInformation = document.querySelector(".your-information");
 const yourInformationBtn = document.querySelector(".your-information-btn");
 const booksDashboard = document.querySelector(".books-dashboard");
 const booksDashboardBtn = document.querySelector(".books-dashboard-btn");
+const myWishlist = document.querySelector(".my-wishlist");
+const myWishlistBtn = document.querySelector(".books-wishlist-btn");
+
 
 if (yourInformationBtn) {
   yourInformationBtn.addEventListener("click", () => {
     yourInformation.style.display = "block";
     booksDashboard.style.display = "none";
+    myWishlist.style.display = "none";
   });
 }
 if (booksDashboardBtn) {
   booksDashboardBtn.addEventListener("click", () => {
     yourInformation.style.display = "none";
     booksDashboard.style.display = "block";
+    myWishlist.style.display = "none";
+  });
+}
+
+if (myWishlistBtn) {
+  myWishlistBtn.addEventListener("click", () => {
+    yourInformation.style.display = "none";
+    booksDashboard.style.display = "none";
+    myWishlist.style.display = "block";
   });
 }
 
