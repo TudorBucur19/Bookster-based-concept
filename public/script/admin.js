@@ -3,6 +3,7 @@
 let myUserData = {
   myBooks: [],
   borrowedBooks: [],
+  userWishList: [],
   userAddress: {
     address: "",
     city: "",
@@ -70,7 +71,7 @@ addBookBtn.addEventListener("click", () => {
   }
 });
 
-//get my added books and store them to myUserData object;
+//Get my added books and store them to myUserData object;
 
 function getUserAddedBooks() {
   firebase.auth().onAuthStateChanged((user) => {
@@ -266,6 +267,18 @@ const deleteBookFromDB = (deleteBtn, userID, source) => {
         location.reload();
         console.log("Book deleted from users!");
       });
+  } else if (source.className === "my-wishlist-item") {
+    db.collection("users")
+      .doc(userID)
+      .update({
+        userWishList: firebase.firestore.FieldValue.arrayRemove(
+          `${myUserData.userWishList[deleteBtnId].id}`
+        ),
+      })
+      .then(() => {
+        location.reload();
+        console.log("Book deleted from wishlist!");
+      });
   }
 };
 
@@ -352,6 +365,8 @@ const redirectToBookPage = (index, bookItem) => {
     window.location.href = `bookDetails.html?bookid=${myUserData.myBooks[index].id}`;
   } else if (bookItem.className === "my-borrowed-item") {
     window.location.href = `bookDetails.html?bookid=${myUserData.borrowedBooks[index].id}`;
+  } else if (bookItem.className === "my-wishlist-item") {
+    window.location.href = `bookDetails.html?bookid=${myUserData.userWishList[index].id}`;
   }
 };
 
@@ -412,6 +427,87 @@ profileSignOut.addEventListener("click", () => {
   location.reload();
 });
 
+
+// Get user's wishlist from database
+
+function getUserWishlist() {
+  firebase.auth().onAuthStateChanged((user) => {
+    if (user) {
+      db.collection("users")
+        .doc(user.uid)
+        .get()
+        .then((doc) => {
+          if (doc.data().userWishList) {
+            const booksID = doc.data().userWishList; //array of books id
+            interogateBookWishlist(booksID, user.uid);
+          }
+        })
+        .catch((err) => console.log(err));
+    } else {
+    }
+  });
+}
+
+
+async function interogateBookWishlist(booksIdArray, userID) {
+  //up to 10 inputs for the where('',in,'') method
+  if (booksIdArray.length !== 0) {
+    await db
+      .collection("BookCollection")
+      .where(firebase.firestore.FieldPath.documentId(), "in", booksIdArray)
+      .get()
+      .then((snapshot) => {
+        myUserData["userWishList"] = snapshot.docs.map((doc) => {
+          return {
+            book: doc.data().element,
+            id: doc.id,
+          };
+        });
+      })
+      .then(() => {
+        displayUserWishlist(userID);
+      });
+  }
+};
+
+
+const displayUserWishlist = (userID) => {
+  const myWishlist = document.querySelector(
+    ".my-wishlist-container"
+  );
+
+  myUserData.userWishList.forEach((el, i) => {
+    const bookItem = document.createElement("div");
+    bookItem.classList.add("my-wishlist-item");
+
+    const bookItemCover = document.createElement("div");
+    bookItemCover.classList.add("my-wishlist-cover");
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.classList.add(`my-wishlist-delete-btn${i}`);
+    deleteBtn.innerText = "Remove";
+
+    bookItemCover.style.backgroundImage = el.book.thumbnailUrl
+      ? `url(${el.book.thumbnailUrl})`
+      : `url(./assets/missingCover.jpg)`;
+
+    bookItemCover.addEventListener("click", () => {
+      redirectToBookPage(i, bookItem);
+    });
+
+    deleteBtn.addEventListener("click", () => {
+      deleteBookFromDB(deleteBtn, userID, bookItem);
+    });
+
+    myWishlist.appendChild(bookItem);
+    bookItem.appendChild(bookItemCover);
+    bookItem.appendChild(deleteBtn);
+  });
+};
+//----------------------------------------
+
+
 getUserAddress();
 getUserAddedBooks();
 getUserBorrowedBooks();
+getUserWishlist();
