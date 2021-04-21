@@ -356,6 +356,7 @@
 .my-wishlist-item button:hover {
   cursor: pointer;
   background-color: #f8d058;
+}
 
 .books-info-title {
   font-size: 3em;
