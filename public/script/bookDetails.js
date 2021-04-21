@@ -29,8 +29,24 @@ if (currentBookId) {
     .get()
     .then((doc) => renderBookDetails(doc.data().element))
     .catch((err) => console.log(err));
-}
+};
 
+
+// WISHLIST
+
+const wishBtn = document.querySelector(".wish-btn");
+
+wishBtn.addEventListener('click', function() {
+  firebase.auth().onAuthStateChanged((user) => {
+    if (user) {
+      firebase.firestore().collection('users')
+      .doc(user.uid)
+      .update({
+        userWishList: firebase.firestore.FieldValue.arrayUnion(currentBookId)
+      })
+    }
+  });
+})
 
 // COMMENTS SECTION
 
@@ -42,7 +58,6 @@ let userDisplayName = "";
 const commentContent = document.querySelector(".comment-input");
 const createComment = document.querySelector(".add-comment");
 const commentsForm = document.querySelector(".comments-form_container");
-
 
 
 
@@ -87,6 +102,7 @@ function addComment() {
       }); 
 };
 
+
 let commentsList = [];
 
 async function getDbCommentsList() {
@@ -100,6 +116,7 @@ async function getDbCommentsList() {
   });
 };
 
+//Create comment component
 
 function renderComment(data, id) {
 
@@ -146,6 +163,7 @@ function renderComment(data, id) {
   return commentCard;
 };
 
+//Display comments from database
 
 function displayComments() {
   let comments = commentsList.filter(item => item.comment.bookRelatedID === currentBookId);

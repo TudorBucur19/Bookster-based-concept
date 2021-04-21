@@ -35,6 +35,7 @@ loginBtn.addEventListener("click", () => {
             myBooks: [],
             borrowedBooks: [],
             userAddress: {},
+            userWishList: []
           });
         })
         .then(() => {
@@ -95,6 +96,7 @@ loginBtn.addEventListener("click", () => {
             myBooks: [],
             borrowedBooks: [],
             userAddress: {},
+            userWishList: []
           });
         }
       })
