@@ -10,7 +10,6 @@ const displayedPageNr = document.querySelector(".displayed-pageNr");
 const createParamasForDetailsPage = function(id) {
   let bookID = id;
   let params = new URLSearchParams();
-  console.log(params);
   params.append('bookid', bookID);
   let url = 'bookDetails.html?' + params.toString();
   location.href = url;
@@ -80,8 +79,7 @@ async function getDbCollection() {
 // function is called when page loads, to fill the collection 1st page
 getDbCollection().then(() => getBooksPageList());
 
-function getBooksPageList() {
-  
+function getBooksPageList() {  
     
     let bookCollectionAux = document.createElement('div');
     bookCollectionAux.className = 'collection';

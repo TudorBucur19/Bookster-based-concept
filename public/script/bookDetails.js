@@ -32,5 +32,136 @@ if (currentBookId) {
 }
 
 
+// COMMENTS SECTION
+
+const commentsSection = document.querySelector(".book-comments");
+const loggedInAvatar = document.querySelector(".img-avatar");
+let userID = "";
+let userAvatar = "";
+let userDisplayName = "";
+const commentContent = document.querySelector(".comment-input");
+const createComment = document.querySelector(".add-comment");
+
+createComment.addEventListener('click', function() {
+  addComment();
+  commentContent.value = "";
+} );
+
+
+
+firebase.auth().onAuthStateChanged((user) => {
+        if (user) {
+          console.log(user);
+          loggedInAvatar.src = user.photoURL;
+          userID = user.uid;
+          userDisplayName = user.displayName;
+          userAvatar = user.photoURL;
+        }
+})
+
+
+//getLoggedUserDetails();
+
+
+function addComment() {  
+    firebase
+      .firestore()
+      .collection("BookComments")
+      .doc()
+      .set(
+        comment = {
+          ownerID: userID,
+          ownerName: userDisplayName,
+          ownerAvatar: userAvatar,
+          bookRelatedID: currentBookId,
+          content: commentContent.value
+        }
+      )
+      .then(() => location.reload())
+      .catch((error) => {
+        console.error("Item loading failed: ", error);
+      }); 
+};
+
+let commentsList = [];
+
+async function getDbCommentsList() {
+  await firebase.firestore().collection('BookComments').get().then(snapshot => {
+    commentsList = snapshot.docs.map(doc => (
+      {
+        id: doc.id,
+        comment: doc.data()
+      }
+    ));    
+  });
+};
+
+
+function renderComment(data, id) {
+
+    let commentCard = document.createElement('div');
+    commentCard.className = "comment";
+
+    let avatar = document.createElement('figure');
+    avatar.className = "comment-avatar";
+
+    let avatarImg = document.createElement('img');
+    avatarImg.src = `${data.ownerAvatar}`;
+
+    let commentBody = document.createElement('div');
+    commentBody.className = "comment-content";
+    
+    let commentOwner = document.createElement('h3');
+    commentOwner.className = "comment-author";
+    commentOwner.innerHTML = `${data.ownerName}`;
+
+    let commentText = document.createElement('p');
+    commentText.className = "comment-text";
+    commentText.innerHTML = `${data.content}`;
+
+    let removeComm = document.createElement('button');
+    removeComm.className = "remove-comment";
+    removeComm.textContent = "Remove";
+    removeComm.addEventListener('click', function() {
+      removeComment(id);
+  })
+
+
+    commentCard.appendChild(avatar);
+    commentCard.appendChild(commentBody);
+    avatar.appendChild(avatarImg);
+    commentBody.appendChild(commentOwner);
+    commentBody.appendChild(commentText);
+    commentBody.appendChild(removeComm);
+
+  return commentCard;
+};
+
+
+function displayComments() {
+  let comments = commentsList.filter(item => item.comment.bookRelatedID === currentBookId);
+  comments.forEach(element => commentsSection.appendChild(renderComment(element.comment, element.id)));
+};
+
+// Remove comment
+
+function removeComment(id) {
+  if (commentsList.find(comm => comm.id === id).comment.ownerID === userID) {
+  firebase.firestore().collection('BookComments')
+  .doc(id)
+  .delete()
+  .then(() => {
+    location.reload();
+  })
+  .catch(error => console.error("Error removing comment", error));
+  } else {
+    alert('You are not authorized to remove this coment!');
+  }
+};
+
+
+getDbCommentsList().then(() => displayComments());
+
+
 
 

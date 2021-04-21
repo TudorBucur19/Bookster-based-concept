@@ -42,7 +42,7 @@ main {
   font-family: "Montserrat";
   font-size: 1.6em;
   padding: 1.5%;
-  margin-bottom: 4%;
+  margin-bottom: 2%;
   border-radius: 8px;
   -webkit-box-shadow: 10px 10px 6px -6px #777;
   box-shadow: 10px 10px 6px -6px #777;
@@ -78,6 +78,7 @@ main {
 
 .question-container .question-comp .question .fa-color_down {
   color: #0ce929;
+  cursor: pointer;
 }
 
 .question-container .question-comp p {
@@ -113,6 +114,7 @@ main {
 
 .question-container .answer-comp .answer .fa-color_up {
   color: red;
+  cursor: pointer;
 }
 
 .question-container .answer-comp p {

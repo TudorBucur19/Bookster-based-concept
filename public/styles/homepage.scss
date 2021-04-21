@@ -131,6 +131,26 @@
 }
 
 
+@media (min-width: 481px) and (max-width: 800px) {
+  .event-desc {
+    width: 70%;
+  }
+
+  .event-title {
+    flex-wrap: wrap;
+  }
+
+  .road-to-knowledge-container {
+    display: flex;
+    flex-direction: column;
+    width: 95%;
+  }
+
+  .knowledge-item {
+    width: 100%;
+    margin-top: 6%;
+  }
+}
 
 @media (max-width: 480px) {
 
