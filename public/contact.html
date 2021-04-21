@@ -88,12 +88,12 @@
 
     <!--Contact us main-->
     <main>
-        <article class="got-a-question">
+        <section class="got-a-question">
             <h2>Got a question ?</h2>
             <h1>Contact Bookster</h1>
             <p>We’re here to help and answer any question you might have. We look forward to hearing from you &#128578</p>
-        </article>
-        <article class="contact-form-container">
+        </section>
+        <section class="contact-form-container">
             <form class="contact-form" id="contact-form-id">
                 <div class="first-last-name-row">
                     <div class="first-name-column">
@@ -115,13 +115,9 @@
                 </div>
                 <button type="submit" id="submit-btn">Send Message</button>
             </form>
-        </article>
-        <article class="contact-info">  
-            <div class="contact-address">
-
-            </div>
-        </article>
-        <article class="bookster-ad">
+        </section>
+        
+        <section class="bookster-ad">
             <img src="./assets/figma_pattern.svg" id="pattern-1">
             <img src="./assets//figma_pattern2.svg" id="pattern-2">
             <div class="bookster-ad-text">
@@ -131,7 +127,28 @@
                     <button type="button" id="meet-us-btn">Want to meet us?</button>
                 </div>
             </div>
-        </article>
+        </section>
+        <section class="contact-info">  
+          <div class="contact-address">
+            <div class="contact-title">
+              <p>Contact information</p>
+            </div>
+            <div class="contact-info-details">
+              <div class="contact-location">
+                <i class="fas fa-map-marker-alt"></i>
+                <p> Street Nicolae Grigorescu 15 B Targu Mures , Romania</p>
+              </div>
+              <div class="contact-phone">
+                <i class="fas fa-phone "></i>
+                <p>+40 757 333 552</p>
+              </div>
+              <div class="contact-email">
+                <i class="fas fa-envelope "></i>
+                <p>contact@bookster.ro</p>
+              </div>
+            </div>
+          </div>
+      </section>
     </main>
 
     <footer>
@@ -146,5 +163,6 @@
     <script src="script/modalOpenClose.js"></script>
     <script src="./script/auth.js"></script>
     <script src="script/responsiveActions.js"></script>
+    <script src="./script/contact.js"></script>
   </body>
 </html>

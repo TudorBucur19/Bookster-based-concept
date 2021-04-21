@@ -135,7 +135,12 @@ window.addEventListener("load", () => {
       signedOut.hidden = false;
       signedIn.hidden = true;
       document.querySelector(".login-button").style.display = "inline-block";
-      if (window.location.pathname === "/baNaNa/public/profile.html") {
+      if (
+        window.location.href.substring(
+          window.location.href.indexOf("public") + 6
+        ) === "/profile.html"
+      ) {
+        console.log("da");
         document.querySelector(".profile-content").style.display = "none";
         document.querySelector(".restricted-content").style.display =
           "inline-block";
@@ -226,14 +231,14 @@ const booksDashboardBtn = document.querySelector(".books-dashboard-btn");
 
 if (yourInformationBtn) {
   yourInformationBtn.addEventListener("click", () => {
-    yourInformation.style.display = "inline-block";
+    yourInformation.style.display = "block";
     booksDashboard.style.display = "none";
   });
 }
 if (booksDashboardBtn) {
   booksDashboardBtn.addEventListener("click", () => {
     yourInformation.style.display = "none";
-    booksDashboard.style.display = "inline-block";
+    booksDashboard.style.display = "block";
   });
 }
 
