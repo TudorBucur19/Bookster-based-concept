@@ -7,8 +7,8 @@ const createAddBookModal = function () {
   let bookAddForm = document.createElement("form");
   bookAddForm.classList.add("add-book-form");
 
-  let titleAndAuthorContainer = document.createElement('div');
-  titleAndAuthorContainer.className = 'container-of-two-inputs';
+  let titleAndAuthorContainer = document.createElement("div");
+  titleAndAuthorContainer.className = "container-of-two-inputs";
 
   let bookTitleInput = document.createElement("input");
   bookTitleInput.classList.add("add-book-title");
@@ -18,8 +18,9 @@ const createAddBookModal = function () {
   bookAuthor.classList.add("add-book-author");
   bookAuthor.placeholder = "Author";
 
-  let isbnAndCategoryAndNumberOfPagesContainer = document.createElement('div');
-  isbnAndCategoryAndNumberOfPagesContainer.className = 'container-of-three-inputs';
+  let isbnAndCategoryAndNumberOfPagesContainer = document.createElement("div");
+  isbnAndCategoryAndNumberOfPagesContainer.className =
+    "container-of-three-inputs";
 
   let bookISBNInput = document.createElement("input");
   bookISBNInput.classList.add("add-book-isbn");
@@ -74,11 +75,11 @@ const createAddBookModal = function () {
   });
 
 
-  bookThumbnailURL.addEventListener('input', function(){
-    imagePreviewOfaddBookCover.src = bookThumbnailURL.value;
-    console.log('image');
-  })
 
+  bookThumbnailURL.addEventListener("input", function () {
+    imagePreviewOfaddBookCover.src = bookThumbnailURL.value;
+    console.log("image");
+  });
 
   let bookAddSubmit = document.createElement("button");
   bookAddSubmit.type = "submit";
