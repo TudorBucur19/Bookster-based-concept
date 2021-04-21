@@ -15,12 +15,12 @@
 }
 
 .bottom-side-header img {
-  margin-top: 150px;
+  margin-top: 10vw;
   margin-right: 0;
 }
 
 .bottom-side-header h2 {
-  font-size: 3.5em;
+  font-size: 4vw;
   margin-bottom: 70px;
   font-family: "Ubuntu", "Open sans";
 }
@@ -90,7 +90,8 @@ h1 {
   width: 200px;
   border-radius: 50%;
   box-shadow: 0 10px 30px 1px rgb(0 0 0 / 30%);
-  background-image: url("../assets/avatar_denis.png");
+  background-image: url("../assets/pozaCotoc.jpg");
+  
   background-position: center;
   background-size: cover;
 }
@@ -131,7 +132,7 @@ h1 {
 }
 
 .member-text {
-  width: 35%;
+  width: 15vw;
   margin-top: 15px;
   border-radius: 7px;
   background-color: #fa726d;
@@ -139,9 +140,13 @@ h1 {
   border-radius: 7px;
   line-height: 1.4;
   text-align: center;
+  padding: 10px;
   height: 250px;
   color: white;
   box-shadow: 0 10px 30px 1px rgb(0 0 0 / 30%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .testimonials-bookster {

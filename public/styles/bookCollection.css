@@ -50,8 +50,8 @@ body {
 }
 
 .collection-item .item-img {
-  max-width: 100%;
-  height: 60%;
+  width: 12vw;
+  height: 16vw;
 }
 
 .collection-item .item-title {
@@ -76,6 +76,7 @@ body {
   margin-bottom: 3%;
   color: #E5E5E5;
   background-color: #303030;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -142,6 +143,10 @@ body {
   .collection .collection-item {
     width: 45%;
   }
+  .collection .item-img {
+    height: 40vw;
+    width: 30vw;
+  }
   .pagination-btns {
     width: 30%;
   }
@@ -164,6 +169,10 @@ body {
             align-items: center;
     width: 90%;
     margin: 2%;
+  }
+  .collection-item .item-img {
+    height: 40vw;
+    width: 30vw;
   }
   .pagination-btns {
     width: 80%;
