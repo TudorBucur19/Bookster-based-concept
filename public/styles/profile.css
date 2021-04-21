@@ -54,7 +54,6 @@
   flex-direction: column;
   background-color: #f3f3f3;
   border-right: 2px solid #aaaaaa;
-  
 }
 
 .user-data-info {
@@ -357,4 +356,42 @@
 .my-wishlist-item button:hover {
   cursor: pointer;
   background-color: #f8d058;
+
+.books-info-title {
+  font-size: 3em;
+  font-weight: bold;
+  text-align: center;
+  font-family: "Montserrat", "Ubuntu";
+  margin-top: 35px;
+  margin-bottom: 45px;
+}
+
+.your-information {
+  height: 80%;
+  margin-top: 50px;
+}
+
+.books-info-container {
+  height: 100%;
+  width: 45%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  border-radius: 12px;
+}
+
+.books-info-container p {
+  border-bottom: 3px solid rgb(97, 85, 175);
+  border-radius: 17px;
+  font-size: 1.5em;
+  font-family: "Ubuntu";
+  height: 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(149, 138, 218);
+  font-weight: bold;
+  color: white;
+  margin-top: 10px;
 }

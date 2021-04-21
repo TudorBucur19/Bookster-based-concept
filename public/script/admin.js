@@ -294,6 +294,7 @@ const getUserBorrowedBooks = () => {
           if (doc.data().borrowedBooks) {
             const booksID = doc.data().borrowedBooks; //array of borrowed books id
             interogateBookCollectionBorrowed(booksID, user.uid);
+            getUserAddress(user.uid);
           }
         })
         .catch((err) => console.log(err));
@@ -367,6 +368,57 @@ const redirectToBookPage = (index, bookItem) => {
   } else if (bookItem.className === "my-wishlist-item") {
     window.location.href = `bookDetails.html?bookid=${myUserData.userWishList[index].id}`;
   }
+};
+
+//get user address info so i can display it in "Your info" section
+async function getUserAddress(userID) {
+  if (userID) {
+    await db
+      .collection("users")
+      .doc(userID)
+      .get()
+      .then((doc) => {
+        myUserData["userAddress"] = doc.data().userAddress;
+      })
+      .then(() => {
+        displayUserAddress();
+      });
+  }
+}
+
+const displayUserAddress = () => {
+  const books_container = document.querySelector(".books-info-container");
+
+  const firstname = document.createElement("p");
+  firstname.classList.add("info-firstname");
+  firstname.innerText = `Firstname: ${myUserData.userAddress.firstname}`;
+
+  const lastname = document.createElement("p");
+  lastname.classList.add("info-lastname");
+  lastname.innerText = `Lastname: ${myUserData.userAddress.lastname}`;
+
+  const state = document.createElement("p");
+  state.classList.add("info-state");
+  state.innerText = `State: ${myUserData.userAddress.state}`;
+
+  const city = document.createElement("p");
+  city.classList.add("info-city");
+  city.innerText = `City: ${myUserData.userAddress.city}`;
+
+  const address = document.createElement("p");
+  address.classList.add("info-address");
+  address.innerText = `Address: ${myUserData.userAddress.address}`;
+
+  const zip = document.createElement("p");
+  zip.classList.add("info-zip");
+  zip.innerText = `Zip code: ${myUserData.userAddress.zip}`;
+
+  books_container.appendChild(firstname);
+  books_container.appendChild(lastname);
+  books_container.appendChild(address);
+  books_container.appendChild(city);
+  books_container.appendChild(state);
+  books_container.appendChild(zip);
 };
 
 const profileSignOut = document.querySelector(".profile-sign-out");
@@ -454,6 +506,8 @@ const displayUserWishlist = (userID) => {
 };
 //----------------------------------------
 
+
+getUserAddress();
 getUserAddedBooks();
 getUserBorrowedBooks();
 getUserWishlist();

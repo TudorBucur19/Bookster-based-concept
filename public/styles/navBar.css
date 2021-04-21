@@ -112,6 +112,10 @@ header {
 }
 
 @media (min-width: 481px) and (max-width: 800px) {
+  .user-icon {
+    height: 40px;
+    width: 40px;
+  }
   .logo i {
     font-size: 6vw;
   }
@@ -127,6 +131,9 @@ header {
 }
 
 @media (max-width: 480px) {
+  .user-icon {
+    margin: 0px auto;
+  }
   .logo {
     margin: 3% auto;
   }

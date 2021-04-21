@@ -30,7 +30,7 @@ loginBtn.addEventListener("click", () => {
         .createUserWithEmailAndPassword(emailInput.value, passInput.value)
         .then((credentials) => {
           let myBooks = db.collection("users").doc(credentials.user.uid);
-
+          document.querySelector('.modal-container').style.display = 'none';
           myBooks.set({
             myBooks: [],
             borrowedBooks: [],
@@ -43,7 +43,7 @@ loginBtn.addEventListener("click", () => {
             .auth()
             .currentUser.updateProfile({
               displayName: `${usernameInput.value}`,
-              photoURL: "https://i.imgur.com/Oiwv0zA.png",
+              photoURL: "https://p.kindpng.com/picc/s/78-786207_user-avatar-png-user-avatar-icon-png-transparent.png",
             })
             .then(() => {
               loggedIn = true;
@@ -70,6 +70,7 @@ loginBtn.addEventListener("click", () => {
         loginMessage.classList.remove("failed-login");
         loginMessage.classList.add("success-login");
         loginMessage.innerHTML = `<p>Successfully logged in !</p>`;
+        document.querySelector('.modal-container').style.display = 'none';
         loggedIn = true;
       })
       .catch((err) => {
@@ -88,6 +89,7 @@ loginBtn.addEventListener("click", () => {
         loginMessage.classList.remove("failed-login");
         loginMessage.classList.add("success-login");
         loginMessage.innerHTML = `<p>Successfully logged in !</p>`;
+        document.querySelector('.modal-container').style.display = 'none';
         loggedIn = true;
         // set myBooks and borrowedBooks for the google logged in user only the first time he logs in , so i do not overwrite these fields each time a new book is added to them
         if (credentials.additionalUserInfo.isNewUser === true) {
