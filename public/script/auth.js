@@ -7,7 +7,11 @@ const signedIn = document.querySelector(".signed-in");
 const loginBtn = document.querySelector(".login-button");
 const signOutBtn = document.querySelector(".sign-out-btn");
 
+// const userAvatarChange = document.querySelector(".user-avatar");
+
 const googleProvider = new firebase.auth.GoogleAuthProvider(); //google provider for google auth
+
+// const userAvatar = document.querySelector('.user-avatar');
 
 loginBtn.addEventListener("click", () => {
   const googleLogin = document.querySelector(".google-auth");

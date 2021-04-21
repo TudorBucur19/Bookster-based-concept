@@ -396,3 +396,31 @@
   color: white;
   margin-top: 10px;
 }
+.fa-user{
+  color: rgba(182, 182, 182, 0.788);
+  font-size: 100px;
+  pointer-events: none;
+  
+}
+.fa-user::before{
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.user-avatar{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  visibility: visible;
+  border-color: rgb(182, 182, 182);
+  border-width: 5px;
+  border-style: solid;
+  
+ 
+}
+
+.user-avatar :hover {
+  visibility: hidden;
+  
+}
