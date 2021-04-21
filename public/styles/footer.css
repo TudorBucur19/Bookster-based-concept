@@ -33,7 +33,7 @@ footer .social-media-links .fa-cog {
   color: black;
 }
 
-@media (max-width: 780px) {
+@media (max-width: 800px) {
   footer {
     display: -webkit-box;
     display: -ms-flexbox;
