@@ -112,6 +112,7 @@
   flex-wrap: wrap;
   margin-left: 55px;
   margin-top: 25px;
+  
 }
 
 .my-books-item {
@@ -130,6 +131,7 @@
   height: 5%;
   border-top-left-radius: 12px;
   border-top-right-radius: 12px;
+  
 }
 
 .my-books-cover {
@@ -138,6 +140,7 @@
   background-size: cover;
   height: 85%;
   width: 100%;
+ 
   transition: all 0.2s ease-in-out;
 }
 
@@ -145,6 +148,8 @@
   /* transform: scale(1.2); */
   transform: translateY(-20px) scale(1.1);
   cursor: pointer;
+  border-top-right-radius: 13px;
+  border-top-left-radius: 13px;
 }
 
 .my-books-btn-group {
