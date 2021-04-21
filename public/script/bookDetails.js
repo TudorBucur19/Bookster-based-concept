@@ -41,11 +41,8 @@ let userAvatar = "";
 let userDisplayName = "";
 const commentContent = document.querySelector(".comment-input");
 const createComment = document.querySelector(".add-comment");
+const commentsForm = document.querySelector(".comments-form_container");
 
-createComment.addEventListener('click', function() {
-  addComment();
-  commentContent.value = "";
-} );
 
 
 
@@ -56,14 +53,21 @@ firebase.auth().onAuthStateChanged((user) => {
           userID = user.uid;
           userDisplayName = user.displayName;
           userAvatar = user.photoURL;
-        }
+
+          commentsForm.classList.remove("hidden-comments-form");
+          
+          createComment.addEventListener('click', function() {
+            addComment();
+            commentContent.value = "";
+          });
+        };
 })
 
 
 //getLoggedUserDetails();
 
 
-function addComment() {  
+function addComment() {    
     firebase
       .firestore()
       .collection("BookComments")
@@ -119,12 +123,14 @@ function renderComment(data, id) {
     commentText.className = "comment-text";
     commentText.innerHTML = `${data.content}`;
 
-    let removeComm = document.createElement('button');
-    removeComm.className = "remove-comment";
-    removeComm.textContent = "Remove";
+    
+    let removeComm = document.createElement('i');
+    removeComm.className = "fas fa-trash-alt remove-comment";
+    removeComm.setAttribute("title", "Remove this comment")
     removeComm.addEventListener('click', function() {
       removeComment(id);
-  })
+    })
+  
 
 
     commentCard.appendChild(avatar);
@@ -132,7 +138,10 @@ function renderComment(data, id) {
     avatar.appendChild(avatarImg);
     commentBody.appendChild(commentOwner);
     commentBody.appendChild(commentText);
+
+    if (commentsList.find(comm => comm.id === id).comment.ownerID === userID) {
     commentBody.appendChild(removeComm);
+    }
 
   return commentCard;
 };
