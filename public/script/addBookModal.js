@@ -48,6 +48,7 @@ const createAddBookModal = function () {
   let imagePreviewOfaddBookCover = document.createElement('img');
   imagePreviewOfaddBookCover.className = 'image-preview-book';
   imagePreviewOfaddBookCover.src = 'https://cdn1.bbcode0.com/uploads/2021/4/20/b9a6955c0a271ffdc3f9c7e814bbdf97-full.jpg';
+
   imagePreviewOfaddBookCover.setAttribute ( 'onerror','this.src ="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLP_DmTUnuJTcG1WvRL4crrkRX4uFXlc8tecCMc3raQPkbW2Yby-04uMQa6A1Zxb7gXAw&usqp=CAU"; ');
 
   let uploadImageContainer = document.createElement('label');
@@ -71,6 +72,7 @@ const createAddBookModal = function () {
     }
 
   });
+
 
   bookThumbnailURL.addEventListener('input', function(){
     imagePreviewOfaddBookCover.src = bookThumbnailURL.value;
