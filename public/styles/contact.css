@@ -133,12 +133,13 @@ h1 {
 }
 
 .bookster-ad {
-  height: 350px;
+  
   background: #fc6d68;
   position: relative;
   margin-bottom: 25px;
   display: flex;
   align-items: center;
+  
 }
 
 .bookster-ad-btns {
@@ -148,16 +149,19 @@ h1 {
 }
 
 #get-book-btn {
-  height: 70px;
-  width: 180px;
+  height: 5vw;
+  width: 12vw;
+  min-height: 30px;
+  min-width: 100px;
   background-color: #8579d3;
   border: none;
   border-radius: 7px;
   color: white;
   font-weight: bold;
   font-family: "Ubuntu";
-  font-size: 0.5em;
+  font-size: 1.2vw;
   outline: none;
+  margin-right: 10px;
 }
 
 #get-book-btn:hover {
@@ -166,15 +170,17 @@ h1 {
 }
 
 #meet-us-btn {
-  height: 70px;
-  width: 180px;
+  height: 5vw;
+  width: 12vw;
+  min-height: 30px;
+  min-width: 100px; 
   background-color: #fc6d68;
   border: 3px solid white;
   border-radius: 7px;
   color: white;
   font-weight: bold;
   font-family: "Ubuntu";
-  font-size: 0.5em;
+  font-size: 1.2vw;
   outline: none;
 }
 
@@ -183,10 +189,15 @@ h1 {
   color: #fc6d68;
   cursor: pointer;
 }
-
+.bookster-ad{
+  width: 100%;
+  height: 25vw;
+  margin: 0px;
+}
 .bookster-ad-text {
-  height: 70%;
-  width: 70%;
+  height: 20vw;
+  width: 70vw;
+  
   margin: 0 auto;
   display: flex;
   color: white;
@@ -195,29 +206,35 @@ h1 {
   justify-content: space-evenly;
   align-items: center;
 }
+.bookster-ad-text h2{
+  font-size: 4vw;
+}
 
 #pattern-1 {
-  height: 200px;
-  width: 200px;
+ 
+  width: 10vw;
+  min-width: 100px;
   position: absolute;
-  margin-top: 220px;
-  margin-left: 250px;
+  margin-top: 35vw;
+  margin-left: 10vw;
   opacity: 0.7;
 }
 
 #pattern-2 {
-  height: 200px;
-  width: 200px;
+  
+  width: 10vw;
+  min-width: 100px;
   position: absolute;
   right: 0;
   bottom: 0;
-  margin-right: 200px;
-  margin-bottom: 210px;
+  margin-right: 10vw;
+  margin-bottom: 20vw;
   opacity: 0.7;
 }
 
 .contact-info {
   height: 35vh;
+
   display: flex;
   align-items: center;
   margin-bottom: 25px;
@@ -225,7 +242,7 @@ h1 {
 
 .contact-address {
   height: 90%;
-  width: 25%;
+  width: 400px;
   margin: 0 auto;
   font-size: 1.2em;
   font-family: "Ubuntu";

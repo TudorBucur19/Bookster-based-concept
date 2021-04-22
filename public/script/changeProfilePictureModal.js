@@ -30,6 +30,7 @@ const changeProfilePictureModal = function () {
     let uploadImage = document.createElement('input')
     uploadImage.type  = 'file';
     uploadImage.required = 'true';
+    uploadImage.accept = ".jpg";
     uploadImage.className = 'upload-profile-picture-input'
     uploadImage.addEventListener("change", function(){
   
