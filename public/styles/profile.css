@@ -469,6 +469,9 @@
 }
 
 @media (max-width: 480px) {
+  .profile-main {
+    height: 100%;
+  }
 
   .books-info-container {
     width: fit-content;
@@ -494,7 +497,7 @@
   }
 
   .my-own-books {
-    margin: 0;
+    margin: 0 4%;
     text-align: center;
   }
 
@@ -508,5 +511,45 @@
     align-self: center;
     height: 40vh;
     min-width: 25vh;
+  }
+
+
+  .my-books-status {
+    height: auto;
+  }
+
+  .profile-content {
+    flex-direction: column;
+  }
+
+  .user-data, .user-content {
+    width: 100%;
+  }
+
+  .user-data {
+    height: 60vh;
+  }
+
+  .user-data-info {
+    height: 30%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .user-avatar {
+    width: 15vw;
+    height: 15vw;
+  }
+
+  .user-data-menu ul {
+    height: 50%;
+  }
+
+  .profile-sign-out {
+    height: 10%;
+  }
+
+  .your-information {
+    height: 100%;
   }
 }
