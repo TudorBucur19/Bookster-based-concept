@@ -527,7 +527,7 @@ userAvatar.addEventListener('click', ()=>{
 
       firebase.storage().ref('users/' +user.uid + '/profile.jpg').getDownloadURL().then(imgUrl=>{
         user.updateProfile({ photoURL: imgUrl });
-        location.reload();
+         location.reload();
         
       }).catch((error) => {console.log(error)});
 

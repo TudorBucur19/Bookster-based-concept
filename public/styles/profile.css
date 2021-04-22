@@ -398,14 +398,13 @@
 }
 .fa-user{
   color: rgba(182, 182, 182, 0.788);
-  font-size: 100px;
-  pointer-events: none;
   
 }
-.fa-user::before{
-  pointer-events: none;
+.icon-for-user{
+  
   visibility: hidden;
 }
+
 
 .user-avatar{
   display: flex;
@@ -419,10 +418,8 @@
   
  
 }
-
-.user-avatar :hover {
-  visibility: hidden;
-  
+.user-avatar:hover .icon-for-user{
+  visibility: visible;
 }
 
 
