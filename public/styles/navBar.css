@@ -198,6 +198,9 @@ header {
     background: #303030c0;
     color: white;
   }
+  .nav-bar ul li .login-button {
+    margin-left: 0;
+  }
   .mobile-only {
     display: -webkit-box;
     display: -ms-flexbox;

@@ -179,10 +179,12 @@ header {
           background: #303030c0;
           color: white;
         }
+
+        .login-button {
+          margin-left: 0;
+        }
       }
-      .signed-in{
-        // display: none;
-      }
+      
     }
   }
 
