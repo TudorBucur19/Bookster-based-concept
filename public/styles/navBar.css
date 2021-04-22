@@ -184,9 +184,6 @@ header {
     margin: 0;
   }
   .nav-bar ul li {
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
     -webkit-box-pack: end;
         -ms-flex-pack: end;
             justify-content: flex-end;
