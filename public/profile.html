@@ -73,11 +73,20 @@
 
     <header class="header">
       <div class="menu">
-        <div class="logo">
-          <i class="far fa-address-book fa-3x"></i>
-          <a href="index.html">Bookster</a>
+        <div class="mobile-only">
+          <div class="logo">
+            <i class="fas fa-atlas fa-3x"></i>
+            <a href="index.html">Bookster</a>
+          </div>
+
+          <div class="burger-menu">
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+          </div>
         </div>
-        <nav class="nav-bar">
+
+        <nav class="nav-bar hidden-nav">
           <ul>
             <li><a href="bookCollection.html">Books</a></li>
             <li><a href="aboutUs.html">About</a></li>
@@ -93,7 +102,7 @@
           </ul>
         </nav>
       </div>
-      <!-- end-menu -->
+        <!-- end-menu -->
     </header>
     <!-- Header -->
     <main class="profile-main">
@@ -152,6 +161,7 @@
     <script src="./script//addBookModal.js"></script>
     <script src="./script/admin.js"></script>
     <script src="./script/editMyBookModal.js"></script>
-    <script src="script/changeProfilePictureModal.js"></script>
+    <script src="./script/changeProfilePictureModal.js"></script>
+    <script src="./script/responsiveActions.js"></script>
   </body>
 </html>

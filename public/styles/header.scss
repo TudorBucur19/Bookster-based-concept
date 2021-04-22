@@ -33,7 +33,7 @@
     font-weight: normal;
     
 }
-.header-title-button-container a{    
+.header-title-button-container a {    
     background-color: #303030;
     border-radius: 1vw;
     font-size: 1vw;
@@ -46,6 +46,7 @@
     transition-duration: 200ms;
     background-color: #303030c0;
 }
+
 .bottom-side-header img {
     overflow: visible;      
     height: 23vw; 
@@ -53,6 +54,12 @@
     margin-top: 3vw;
 }
 
+@media (min-width: 481px) and (max-width: 800px) {
+    .header-title-button-container a {
+        font-size: 1.2em;
+        padding: 1.5vw 2.5vw;
+    }
+}
 
 @media (max-width: 480px) {
     .header {
