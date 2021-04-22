@@ -91,11 +91,14 @@ header {
   display: none;
 }
 
+
 @media (min-width: 481px) and (max-width: 800px) {
   .user-icon {
     height: 40px;
     width: 40px;
   }
+  
+  
   .logo {
     i {
       font-size: 6vw;
@@ -124,6 +127,7 @@ header {
     
     margin:0px auto ;
   }
+  
   .logo {
     margin: 3% auto;
   }
@@ -160,7 +164,7 @@ header {
       margin: 0;
 
       li {
-        display: flex;
+        // display: flex;
         justify-content: flex-end;
         width: 35%;
         margin: 0;
@@ -176,6 +180,9 @@ header {
           color: white;
         }
       }
+      .signed-in{
+        // display: none;
+      }
     }
   }
 
@@ -184,6 +191,7 @@ header {
     justify-content: space-between;
     width: 100%;
   }
+  
 
   .hidden-nav {
     display: none;
