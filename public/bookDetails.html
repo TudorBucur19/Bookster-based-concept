@@ -55,39 +55,38 @@
     <title>Book Details</title>
   </head>
   <body>
+    <header class="header">
     <div class="menu">
-      <div class="mobile-only">
-        <div class="logo">
-          <i class="fas fa-atlas fa-3x"></i>
-          <a href="index.html">Bookster</a>
+        <div class="mobile-only">
+          <div class="logo">
+            <i class="fas fa-atlas fa-3x"></i>
+            <a href="index.html">Bookster</a>
+          </div>
+
+          <div class="burger-menu">
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+          </div>
         </div>
 
-        <div class="burger-menu">
-          <div class="burger-line"></div>
-          <div class="burger-line"></div>
-          <div class="burger-line"></div>
-        </div>
+        <nav class="nav-bar hidden-nav">
+          <ul>
+            <li><a href="bookCollection.html">Books</a></li>
+            <li><a href="aboutUs.html">About</a></li>
+            <li><a href="faqs.html">FAQs</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="signed-in" hidden="true">
+              <div class="user-icon"></div>
+              <button class="sign-out-btn">Sign out</button>
+            </li>
+            <li class="signed-out">
+              <a class="login-button">Login</a>
+            </li>
+          </ul>
+        </nav>
       </div>
-
-      <nav class="nav-bar hidden-nav">
-        <ul>
-          <li><a href="bookCollection.html">Books</a></li>
-          <li><a href="aboutUs.html">About</a></li>
-          <li><a href="faqs.html">FAQs</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li class="signed-in" hidden="true">
-            <div class="user-icon"></div>
-            <button class="sign-out-btn">Sign out</button>
-          </li>
-          <li class="signed-out">
-            <a class="login-button">Login</a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-      <!-- end-menu -->
     </header>
-
     <main>
       <article class="book-container">
         <div class="book-info">

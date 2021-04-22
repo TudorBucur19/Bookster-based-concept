@@ -44,7 +44,7 @@ wishBtn.addEventListener('click', function() {
       .update({
         userWishList: firebase.firestore.FieldValue.arrayUnion(currentBookId)
       });
-      wishBtn.style.backgroundColor = "green";
+      wishBtn.style.backgroundColor = "rgb(250, 72, 72)";
     }
   });
 })

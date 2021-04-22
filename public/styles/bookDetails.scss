@@ -128,7 +128,7 @@ main {
         }
 
         .add-comment {
-            width: 30%;
+            max-width: 50%;
             align-self: flex-end;
             margin-top: 2%;
             @extend %borrow-btn;
@@ -145,7 +145,8 @@ main {
     max-width: 8%;
 
     img {
-        width: 100%;
+        width: 5vw;
+        height: 5vw;
         border-radius: 50%;
     }
 }
@@ -164,20 +165,6 @@ main {
             margin-bottom: 2%;
             font-size: 1em;
         }
-
-        // .remove-comment {
-        //     max-width: fit-content;
-        //     margin-top: 2%;
-        //     padding: 0.7%;
-        //     border: 1px solid rgb(148, 147, 147);
-        //     border-radius: 4px;
-        //     background: rgb(250, 72, 72);
-        //     color: white;
-
-        //     &:hover {
-        //         background: rgba(250, 72, 72, 0.6);
-        //     }
-        // }
 
         .remove-comment {
             color: rgba(250, 72, 72, 0.6);
@@ -259,7 +246,11 @@ main {
 
 
     
-
+// @media (max-width: 480px) {
+//     .add-comment {
+//         width: 50%;
+//     }
+// }
     
     
 

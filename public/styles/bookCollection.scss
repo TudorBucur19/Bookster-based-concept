@@ -134,6 +134,19 @@ body {
 
 @media (max-width: 480px) {
 
+    .section-title {
+        margin-top: 4%;
+    }
+
+    .search-bar {
+
+        input {
+            width: 25vw;
+            font-size: 0.6em;
+          }
+    }
+    
+
     .collection-item {
         display: flex;
         flex-direction: column;

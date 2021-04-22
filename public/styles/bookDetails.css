@@ -192,7 +192,7 @@ main {
 }
 
 .comments-form_container .comments-form .add-comment {
-  width: 30%;
+  max-width: 50%;
   -ms-flex-item-align: end;
       align-self: flex-end;
   margin-top: 2%;
@@ -208,7 +208,8 @@ main {
 }
 
 .comment-avatar img {
-  width: 100%;
+  width: 5vw;
+  height: 5vw;
   border-radius: 50%;
 }
 
