@@ -20,7 +20,7 @@ main {
     flex-direction: column;
     justify-content: space-between;
     width: 70%;
-    background: rgba(200, 200, 201, 0.6);
+    background: rgba(174, 161, 255, 0.3);
     font-family: "Montserrat";
     font-size: 1.6em;
     padding: 1.5%;
@@ -87,3 +87,9 @@ main {
     }
 }
 
+
+@media (max-width: 480px) {
+    .question-container {
+        margin-bottom: 5%;
+    }
+}
