@@ -128,7 +128,7 @@
 
 .my-books-status {
   text-align: center;
-  height: 5%;
+  height: auto;
   border-top-left-radius: 12px;
   border-top-right-radius: 12px;
   

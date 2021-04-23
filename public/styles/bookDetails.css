@@ -59,8 +59,7 @@ main {
 }
 
 .book-info .book-img img {
-  width: 18vw;
-  height: 24vw;
+  width: 100%;
 }
 
 .book-info .book-details {
@@ -285,8 +284,7 @@ main {
     margin-bottom: 4%;
   }
   .book-info .book-img img {
-    width: 33vw;
-    height: 44vw;
+    width: 100%;
   }
   .book-info .book-details {
     display: -webkit-box;

@@ -316,4 +316,12 @@ h1 {
   #meet-us-btn {
     margin: 3%;
   }
+
+  .image-pattern-contact {
+    display: none;
+  }
+
+  #get-book-btn, #meet-us-btn {
+    font-size: 2.2vw;
+  }
 }

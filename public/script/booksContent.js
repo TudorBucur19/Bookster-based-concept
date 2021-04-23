@@ -29,17 +29,7 @@ const booksContent = [
     authors: ["W. Frank Ableson", "Robi Sen"],
     categories: ["Java"],
   },
-  {
-    title: "Specification by Example",
-    isbn: "1617290084",
-    pageCount: 0,
-    publishedDate: { $date: "2011-06-03T00:00:00.000-0700" },
-    thumbnailUrl:
-      "https://s3.amazonaws.com/AKIAJC5RLADLUMVRPFDQ.book-thumb-images/adzic.jpg",
-    status: "PUBLISH",
-    authors: ["Gojko Adzic"],
-    categories: ["Software Engineering"],
-  },
+
   {
     title: "Flex 3 in Action",
     isbn: "1933988746",
@@ -226,17 +216,6 @@ const booksContent = [
     status: "PUBLISH",
     authors: ["Kyle Banker"],
     categories: ["Next Generation Databases"],
-  },
-  {
-    title: "Distributed Application Development with PowerBuilder 6.0",
-    isbn: "1884777686",
-    pageCount: 504,
-    publishedDate: { $date: "1998-06-01T00:00:00.000-0700" },
-    longDescription:
-      "Distributed Application Development with PowerBuilder 6.0 is a vital source for the PowerBuilder programmer; it provides the sort of detailed coverage of Distributed PowerBuilder that you can find nowwhere else.    The book opens with a discussion of distributed computing in general, as well as its design principles and technologies. Then Distributed PowerBuilder is examined in detail. By building a simple application step by step, the author discusses all of the concepts and components needed for building a PowerBuilder application and shows how to make the application available over a network.    Finally, the author explores how PowerBuilder can be used in distributed solutions both with and without using DPB.    Distributed Application Development with PowerBuilder 6.0 is for any PowerBuilder developer looking for information on distributed computing options with the PowerBuilder environment. IS managers, system architects, and developers using many different technologies can learn how PowerBuilder can be used as all or part of the solution for building distributed applications.    The main topic of this book is Distributed PowerBuilder (DPB). It covers the basics of building a DPB application and walks through each new feature with examples including the Shared object, DataWindow synchronization, Server Push and Web.PB. It also explains distributed computing technologies and design principles so that your application can be built to handle the stresses of a distributed environment.  ",
-    status: "PUBLISH",
-    authors: ["Michael J. Barlotta"],
-    categories: ["PowerBuilder"],
   },
   {
     title: "Jaguar Development with PowerBuilder 7",
@@ -573,7 +552,7 @@ const booksContent = [
     status: "PUBLISH",
     authors: ["Chad A. Campbell", "John Stockton"],
     categories: ["Microsoft .NET"],
-  },
+  }
 ];
 
 for (let book of booksContent) {
@@ -592,6 +571,7 @@ function addItem(list) {
         console.error("Item loading failed: ", error);
       });
   });
+  console.log("test call")
 }
 
 // addItem(booksContent);

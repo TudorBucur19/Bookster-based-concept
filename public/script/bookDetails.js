@@ -12,6 +12,7 @@ let bookDescription = document.querySelector(".book-description");
 
 const renderBookDetails = function(data) {
     bookCover.setAttribute('src', `${data.thumbnailUrl ? data.thumbnailUrl : './assets/missingCover.jpg'}`); 
+    bookCover.setAttribute ( 'onerror','this.src ="./assets/missingCover.jpg"; ');
     bookTitle.innerHTML = `${data.title}`;
     bookAuthor.innerHTML = `by: ${data.authors[0]}`;
     bookCategory.innerHTML = `Category: <span class="categ-span">${data.categories[0]}</span>`;
