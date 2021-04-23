@@ -340,7 +340,7 @@ const displayUserBorrowedBooks = (userID) => {
 
     const deleteBtn = document.createElement("button");
     deleteBtn.classList.add(`my-borrowed-delete-btn${i}`);
-    deleteBtn.innerText = "Delete";
+    deleteBtn.innerText = "Return";
 
     bookItemCover.style.backgroundImage = el.book.thumbnailUrl
       ? `url(${el.book.thumbnailUrl})`
